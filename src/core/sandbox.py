@@ -124,19 +124,58 @@ def _finalize(stdout: str, stderr: str, code: int, timed_out: bool,
     return CommandResult(code, stdout, stderr, timed_out, truncated, backend)
 
 
-def _merge_env(extra: dict[str, str] | None) -> dict[str, str] | None:
-    """把调用方给的环境变量叠加到当前进程环境上。
+_ENV_KEEP = {
+    # Windows 必需
+    "SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "TEMP", "TMP",
+    "USERPROFILE", "APPDATA", "LOCALAPPDATA", "HOMEDRIVE", "HOMEPATH",
+    "NUMBER_OF_PROCESSORS", "PROCESSOR_ARCHITECTURE", "OS",
+    # Unix / 通用
+    "PATH", "HOME", "LANG", "LANGUAGE", "TERM", "TMPDIR", "USER", "LOGNAME",
+    "SHELL", "PYTHONPATH", "PYTHONIOENCODING", "PYTHONUTF8",
+}
+_ENV_SECRET_MARKERS = (
+    "KEY", "TOKEN", "SECRET", "PASSWORD", "PASSWD", "AUTH", "COOKIE",
+    "CREDENTIAL", "PRIVATE", "DEEPSEEK", "OPENAI", "ANTHROPIC", "API_",
+)
+_ENV_SAFE_PREFIXES = ("LC_", "XDG_", "PYTHON")
 
-    必须是"叠加"而不是直接替换：验收命令经常写
-    `SDL_VIDEODRIVER=dummy python ...`，如果只传这一个变量，
-    子进程会丢掉 PATH / SystemRoot 等基础变量，在 Windows 上连
-    python 都启动不了。extra 为空时返回 None，保持 subprocess 默认继承行为。
+
+def _is_secret_env(name: str) -> bool:
+    upper = name.upper()
+    return any(marker in upper for marker in _ENV_SECRET_MARKERS)
+
+
+def _safe_env(extra: dict[str, str] | None) -> dict[str, str]:
+    """构造子进程环境：只保留运行所需变量，剥离凭据。
+
+    `extra` 来自验收命令的 `ENV=value` 前缀，属于模型可控输入；
+    其中形似密钥/令牌的变量同样丢弃，避免“用环境变量前缀绕过清洗”。
+    这不是完整的 OS 沙箱，但能挡住最容易发生的一类泄漏：
+    模型写的测试代码直接读 `os.environ["DEEPSEEK_API_KEY"]`。
     """
-    if not extra:
-        return None
-    merged = dict(os.environ)
-    merged.update({str(key): str(value) for key, value in extra.items()})
-    return merged
+    env: dict[str, str] = {}
+    for key, value in os.environ.items():
+        upper = key.upper()
+        if upper in _ENV_KEEP or upper.startswith(_ENV_SAFE_PREFIXES):
+            if not _is_secret_env(upper):
+                env[key] = value
+    if extra:
+        for key, value in extra.items():
+            upper = str(key).upper()
+            if _is_secret_env(upper):
+                continue
+            env[str(key)] = str(value)
+    return env
+
+
+def _merge_env(extra: dict[str, str] | None) -> dict[str, str]:
+    """兼容旧调用名；实际执行的是清洗后的环境构造。
+
+    必须是"可运行环境 + 显式附加"，而不是直接继承父进程：
+    `SDL_VIDEODRIVER=dummy python ...` 仍然可用，但 API Key 不进入子进程。
+    """
+    return _safe_env(extra)
+
 
 
 def _run_unix(cmd: list[str], cwd: Path, cpu_seconds: int, memory_mb: int,
