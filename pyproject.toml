@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "forgehand"
 version = "2.4.0"
-license = {text = "PolyForm Noncommercial 1.0.0"}
+license = {text = "PolyForm Shield 1.0.0"}
 description = "Forgehand（锻匠）· 本地优先的多智能体编程工坊 · 用户自带 Key"
 requires-python = ">=3.10"
 dependencies = [
