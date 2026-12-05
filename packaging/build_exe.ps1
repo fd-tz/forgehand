@@ -1,4 +1,4 @@
-# 把锻匠 / Forgehand 打成 Windows exe
+﻿# 把锻匠 / Forgehand 打成 Windows exe
 #
 # 用法（在项目根目录）：
 #   powershell -ExecutionPolicy Bypass -File packaging\build_exe.ps1

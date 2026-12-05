@@ -1,4 +1,4 @@
-# 生成单文件安装向导：dist\Forgehand-Setup.exe
+﻿# 生成单文件安装向导：dist\Forgehand-Setup.exe
 #
 # 前置：先有 dist\Forgehand.exe（build_exe.ps1 的产物）。
 # 用法：powershell -ExecutionPolicy Bypass -File packaging\build_installer.ps1

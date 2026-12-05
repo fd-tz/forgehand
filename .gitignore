@@ -10,7 +10,6 @@ config.json
 audit.jsonl
 .harness/
 .agent_logs/
-docs/评审材料/reference/.ruff_cache/
 
 # Python
 __pycache__/
@@ -31,3 +30,4 @@ official_private_key.json
 Thumbs.db
 desktop.ini
 *.mp4
+docs/评审材料/reference/
