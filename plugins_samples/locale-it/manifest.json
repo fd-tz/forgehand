@@ -1,0 +1,9 @@
+{
+  "id": "forgehand.samples.locale-it",
+  "name": "Italiano",
+  "version": "1.0.0",
+  "author": "Forgehand Samples",
+  "description": "意大利语语言包，只读。",
+  "entry_point": "index.json",
+  "permissions": {}
+}

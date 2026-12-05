@@ -1,0 +1,9 @@
+{
+  "code": "it",
+  "name": "Italiano",
+  "messages": {
+    "pause": "Pausa",
+    "continue": "Continua",
+    "stop": "Ferma"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "sample_snake",
+  "title": "贪吃蛇（样例作品）",
+  "publisher": "official",
+  "license": "MIT",
+  "summary": "双击就能玩；自带生长回放，还能「照着改一句」。",
+  "entry": "index.html",
+  "edit_hint": "把蛇的初始长度从 3 改成 6，并让食物加分从 10 改成 20",
+  "replay": [
+    {"step": 1, "kind": "READ", "file": "任务描述", "note": "做一款贪吃蛇：方向键控制、撞墙/撞自己结束、吃到食物变长"},
+    {"step": 2, "kind": "WRITE", "file": "snake/core.py", "note": "蛇身用 list，头在 0；初始长度 3，位置 (10,7)"},
+    {"step": 3, "kind": "WRITE", "file": "snake/render.py", "note": "网格 20×15，格子 24px；食物与蛇身分色"},
+    {"step": 4, "kind": "VERIFY", "file": "pytest", "note": "test_smoke 断言初始长度、方向、撞墙后 state == over"},
+    {"step": 5, "kind": "WRITE", "file": "snake/main.py", "note": "键盘事件改成方向向量，禁止 180° 掉头"},
+    {"step": 6, "kind": "VERIFY", "file": "pytest", "note": "35 passed；headless 入口 0.5s 内退出"},
+    {"step": 7, "kind": "DONE", "file": "导出", "note": "导出可运行目录，回放与作品一起存档"}
+  ]
+}

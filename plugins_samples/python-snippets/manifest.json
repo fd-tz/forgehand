@@ -1,0 +1,9 @@
+{
+  "id": "forgehand.samples.python",
+  "name": "Python 常用片段",
+  "version": "1.0.0",
+  "author": "Forgehand Samples",
+  "description": "pathlib / dataclass / 测试模板片段，只读。",
+  "entry_point": "index.json",
+  "permissions": {}
+}

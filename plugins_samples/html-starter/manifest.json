@@ -1,0 +1,9 @@
+{
+  "id": "forgehand.samples.html",
+  "name": "网页起步模板",
+  "version": "1.0.0",
+  "author": "Forgehand Samples",
+  "description": "一个离线 HTML 卡片模板，只读。",
+  "entry_point": "index.json",
+  "permissions": {}
+}

@@ -1,0 +1,14 @@
+{
+  "id": "html-starter",
+  "name": "网页起步模板",
+  "type": "assets",
+  "license": "MIT",
+  "origin": "local",
+  "owner": "Forgehand",
+  "items": [
+    {
+      "path": "starter.html",
+      "name": "卡片模板"
+    }
+  ]
+}

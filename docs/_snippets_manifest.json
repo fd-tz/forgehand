@@ -1,0 +1,698 @@
+{
+  "sandbox_resolve": {
+    "rel_path": "src/core/sandbox.py",
+    "lines": "92-100",
+    "source_sha": "1c647fdc2fae2274fd8e7cbc41f967f8bf92464f9d0f48583a4aa8af38b7fa22",
+    "truncated": false
+  },
+  "sandbox_limits": {
+    "rel_path": "src/core/sandbox.py",
+    "lines": "108-116",
+    "source_sha": "1c647fdc2fae2274fd8e7cbc41f967f8bf92464f9d0f48583a4aa8af38b7fa22",
+    "truncated": false
+  },
+  "sandbox_sensitive": {
+    "rel_path": "src/core/sandbox.py",
+    "lines": "101-107",
+    "source_sha": "1c647fdc2fae2274fd8e7cbc41f967f8bf92464f9d0f48583a4aa8af38b7fa22",
+    "truncated": false
+  },
+  "tools_perm": {
+    "rel_path": "src/core/tools.py",
+    "lines": "25-31",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "tools_check": {
+    "rel_path": "src/core/tools.py",
+    "lines": "562-599",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "tools_shrink": {
+    "rel_path": "src/core/tools.py",
+    "lines": "509-520",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "tools_audit": {
+    "rel_path": "src/core/tools.py",
+    "lines": "475-508",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "cache_key": {
+    "rel_path": "src/core/cache.py",
+    "lines": "53-60",
+    "source_sha": "166ef8b540f3b49d6688d7f41a26aa1b822cfa5b4d15d30402ea57b991c1abb3",
+    "truncated": false
+  },
+  "cache_fingerprint": {
+    "rel_path": "src/core/cache.py",
+    "lines": "26-34",
+    "source_sha": "166ef8b540f3b49d6688d7f41a26aa1b822cfa5b4d15d30402ea57b991c1abb3",
+    "truncated": false
+  },
+  "cache_ext": {
+    "rel_path": "src/core/cache.py",
+    "lines": "81-95",
+    "source_sha": "166ef8b540f3b49d6688d7f41a26aa1b822cfa5b4d15d30402ea57b991c1abb3",
+    "truncated": false
+  },
+  "cache_quota": {
+    "rel_path": "src/core/cache.py",
+    "lines": "96-112",
+    "source_sha": "166ef8b540f3b49d6688d7f41a26aa1b822cfa5b4d15d30402ea57b991c1abb3",
+    "truncated": false
+  },
+  "guard_sugg": {
+    "rel_path": "src/core/guard.py",
+    "lines": "18-66",
+    "source_sha": "ffb6f60275db6b582036787d4ac7071ed22edf2193a9914ccbf2e60450fa226b",
+    "truncated": false
+  },
+  "guard_call": {
+    "rel_path": "src/core/guard.py",
+    "lines": "236-244",
+    "source_sha": "ffb6f60275db6b582036787d4ac7071ed22edf2193a9914ccbf2e60450fa226b",
+    "truncated": false
+  },
+  "guard_err": {
+    "rel_path": "src/core/guard.py",
+    "lines": "267-277",
+    "source_sha": "ffb6f60275db6b582036787d4ac7071ed22edf2193a9914ccbf2e60450fa226b",
+    "truncated": false
+  },
+  "guard_abort": {
+    "rel_path": "src/core/guard.py",
+    "lines": "287-307",
+    "source_sha": "ffb6f60275db6b582036787d4ac7071ed22edf2193a9914ccbf2e60450fa226b",
+    "truncated": false
+  },
+  "tasks_trans": {
+    "rel_path": "src/harness/tasks.py",
+    "lines": "20-26",
+    "source_sha": "d11bdc7153ee0a0d8371c56c1f81ed188c4a983b95b9745d623f63175fc39c76",
+    "truncated": false
+  },
+  "tasks_change": {
+    "rel_path": "src/harness/tasks.py",
+    "lines": "348-366",
+    "source_sha": "d11bdc7153ee0a0d8371c56c1f81ed188c4a983b95b9745d623f63175fc39c76",
+    "truncated": false
+  },
+  "tasks_revise": {
+    "rel_path": "src/harness/tasks.py",
+    "lines": "367-388",
+    "source_sha": "d11bdc7153ee0a0d8371c56c1f81ed188c4a983b95b9745d623f63175fc39c76",
+    "truncated": false
+  },
+  "lessons_append": {
+    "rel_path": "src/harness/lessons.py",
+    "lines": "151-175",
+    "source_sha": "73d1e1503cbe9dc7049dacc8fd8a8611978949a63657bc59741acb7520b474a8",
+    "truncated": false
+  },
+  "lessons_context": {
+    "rel_path": "src/harness/lessons.py",
+    "lines": "214-240",
+    "source_sha": "73d1e1503cbe9dc7049dacc8fd8a8611978949a63657bc59741acb7520b474a8",
+    "truncated": false
+  },
+  "loop_verify": {
+    "rel_path": "src/harness/verification.py",
+    "lines": "46-97",
+    "source_sha": "acbfa3f3eaf52027b356a3e76dc0931858bf4cc20eb96d8b7774caef6c85cc02",
+    "truncated": false
+  },
+  "loop_progress": {
+    "rel_path": "src/harness/orchestrator.py",
+    "lines": "702-719",
+    "source_sha": "ab4aabe028c7125dfcb470cadaa68861321be3cfbc516e9e423818f1b74ea101",
+    "truncated": false
+  },
+  "tools_schema": {
+    "rel_path": "src/core/tools.py",
+    "lines": "30-53",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "tools_registry": {
+    "rel_path": "src/core/tools.py",
+    "lines": "1425-1440",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "tools_exec": {
+    "rel_path": "src/core/tools.py",
+    "lines": "1444-1469",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "tool_project": {
+    "rel_path": "src/core/tools.py",
+    "lines": "1132-1158",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "tools_run_tests": {
+    "rel_path": "src/core/tools.py",
+    "lines": "1193-1219",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "web_guard_head": {
+    "rel_path": "src/core/web.py",
+    "lines": "37-41",
+    "source_sha": "37dbb33a67bdd6c1f2ed3deec44a35820f5827b433bc2de949ab0fa644c86c2b",
+    "truncated": false
+  },
+  "web_format_page": {
+    "rel_path": "src/core/web.py",
+    "lines": "215-220",
+    "source_sha": "37dbb33a67bdd6c1f2ed3deec44a35820f5827b433bc2de949ab0fa644c86c2b",
+    "truncated": false
+  },
+  "web_limiter": {
+    "rel_path": "src/core/web.py",
+    "lines": "54-69",
+    "source_sha": "37dbb33a67bdd6c1f2ed3deec44a35820f5827b433bc2de949ab0fa644c86c2b",
+    "truncated": false
+  },
+  "tools_web_search": {
+    "rel_path": "src/core/tools.py",
+    "lines": "1285-1300",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "tools_web_fetch": {
+    "rel_path": "src/core/tools.py",
+    "lines": "1301-1312",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "loop_system": {
+    "rel_path": "src/harness/loop.py",
+    "lines": "161-210",
+    "source_sha": "3a1e5845112344b09557333ee60da1c62ae43393339cc3fa3298c9355ced557c",
+    "truncated": false
+  },
+  "loop_compact": {
+    "rel_path": "src/harness/loop.py",
+    "lines": "226-257",
+    "source_sha": "3a1e5845112344b09557333ee60da1c62ae43393339cc3fa3298c9355ced557c",
+    "truncated": false
+  },
+  "loop_round": {
+    "rel_path": "src/harness/loop.py",
+    "lines": "480-523",
+    "source_sha": "3a1e5845112344b09557333ee60da1c62ae43393339cc3fa3298c9355ced557c",
+    "truncated": false
+  },
+  "sandbox_run": {
+    "rel_path": "src/core/sandbox.py",
+    "lines": "64-96",
+    "source_sha": "1c647fdc2fae2274fd8e7cbc41f967f8bf92464f9d0f48583a4aa8af38b7fa22",
+    "truncated": false
+  },
+  "config_get": {
+    "rel_path": "src/core/config.py",
+    "lines": "290-314",
+    "source_sha": "313b1b1d0bfea9ab82e004fd08ce7f007fb4d569b54c6e7cf10cd11cca7f316f",
+    "truncated": false
+  },
+  "config_redact": {
+    "rel_path": "src/core/config.py",
+    "lines": "315-319",
+    "source_sha": "313b1b1d0bfea9ab82e004fd08ce7f007fb4d569b54c6e7cf10cd11cca7f316f",
+    "truncated": false
+  },
+  "llm_chat": {
+    "rel_path": "src/core/llm.py",
+    "lines": "71-81",
+    "source_sha": "5fd2856e857bb625808b0d73352971bc5b8e7534ae0c644697a158e5e336a079",
+    "truncated": false
+  },
+  "llm_parse": {
+    "rel_path": "src/core/llm.py",
+    "lines": "204-247",
+    "source_sha": "5fd2856e857bb625808b0d73352971bc5b8e7534ae0c644697a158e5e336a079",
+    "truncated": false
+  },
+  "web_url": {
+    "rel_path": "src/core/web.py",
+    "lines": "113-128",
+    "source_sha": "37dbb33a67bdd6c1f2ed3deec44a35820f5827b433bc2de949ab0fa644c86c2b",
+    "truncated": false
+  },
+  "web_search": {
+    "rel_path": "src/core/web.py",
+    "lines": "244-275",
+    "source_sha": "37dbb33a67bdd6c1f2ed3deec44a35820f5827b433bc2de949ab0fa644c86c2b",
+    "truncated": false
+  },
+  "config_key": {
+    "rel_path": "src/core/config.py",
+    "lines": "273-289",
+    "source_sha": "313b1b1d0bfea9ab82e004fd08ce7f007fb4d569b54c6e7cf10cd11cca7f316f",
+    "truncated": false
+  },
+  "main_stdin": {
+    "rel_path": "src/main.py",
+    "lines": "168-180",
+    "source_sha": "a2e6d6d9d7a623e4df7399067073a10b3cd0d24c9b8e5831fcbd702cd905207d",
+    "truncated": false
+  },
+  "main_guard": {
+    "rel_path": "src/main.py",
+    "lines": "539-566",
+    "source_sha": "a2e6d6d9d7a623e4df7399067073a10b3cd0d24c9b8e5831fcbd702cd905207d",
+    "truncated": false
+  },
+  "main_load": {
+    "rel_path": "src/main.py",
+    "lines": "75-103",
+    "source_sha": "a2e6d6d9d7a623e4df7399067073a10b3cd0d24c9b8e5831fcbd702cd905207d",
+    "truncated": false
+  },
+  "term_abort": {
+    "rel_path": "src/ui/terminal.py",
+    "lines": "44-62",
+    "source_sha": "73e31cf2e5645fa1ca5d85f870b51f908e841e346428247236e6615e3c15df79",
+    "truncated": false
+  },
+  "test_prefix": {
+    "rel_path": "tests/test_guard.py",
+    "lines": "85-94",
+    "source_sha": "cecb8dd880932cda1c177fc214490c8343133c70f55428af895267f8b83898b7",
+    "truncated": false
+  },
+  "test_done": {
+    "rel_path": "tests/test_tasks.py",
+    "lines": "109-117",
+    "source_sha": "3db6741c33866e939270285a1c7db1336e3331ab444c82dd5b54505d1b63898d",
+    "truncated": false
+  },
+  "test_sugg": {
+    "rel_path": "tests/test_guard.py",
+    "lines": "95-103",
+    "source_sha": "cecb8dd880932cda1c177fc214490c8343133c70f55428af895267f8b83898b7",
+    "truncated": false
+  },
+  "test_key_arg": {
+    "rel_path": "tests/test_main.py",
+    "lines": "102-111",
+    "source_sha": "69a1aab6e792a67692c12393ba36af58d60d77855f55b4ae93a0d4b7c56e81bc",
+    "truncated": false
+  },
+  "test_cache_key": {
+    "rel_path": "tests/test_guard.py",
+    "lines": "52-61",
+    "source_sha": "cecb8dd880932cda1c177fc214490c8343133c70f55428af895267f8b83898b7",
+    "truncated": false
+  },
+  "test_billing": {
+    "rel_path": "tests/test_web.py",
+    "lines": "83-91",
+    "source_sha": "b38c7aef25be977118e6167a9496084f1566e5451bfa7fea67be3eae19e43f78",
+    "truncated": false
+  },
+  "tools_role_tools": {
+    "rel_path": "src/core/tools.py",
+    "lines": "314-331",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "tools_propose": {
+    "rel_path": "src/core/tools.py",
+    "lines": "1387-1424",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "tools_validate_specs": {
+    "rel_path": "src/core/tools.py",
+    "lines": "1341-1386",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "tasks_subtasks": {
+    "rel_path": "src/harness/tasks.py",
+    "lines": "317-347",
+    "source_sha": "d11bdc7153ee0a0d8371c56c1f81ed188c4a983b95b9745d623f63175fc39c76",
+    "truncated": false
+  },
+  "loop_pipeline": {
+    "rel_path": "src/harness/orchestrator.py",
+    "lines": "125-174",
+    "source_sha": "ab4aabe028c7125dfcb470cadaa68861321be3cfbc516e9e423818f1b74ea101",
+    "truncated": false
+  },
+  "loop_workspace_for": {
+    "rel_path": "src/harness/loop.py",
+    "lines": "101-128",
+    "source_sha": "3a1e5845112344b09557333ee60da1c62ae43393339cc3fa3298c9355ced557c",
+    "truncated": false
+  },
+  "loop_step_limit": {
+    "rel_path": "src/harness/loop.py",
+    "lines": "524-538",
+    "source_sha": "3a1e5845112344b09557333ee60da1c62ae43393339cc3fa3298c9355ced557c",
+    "truncated": false
+  },
+  "tasks_can_resume": {
+    "rel_path": "src/harness/tasks.py",
+    "lines": "136-161",
+    "source_sha": "d11bdc7153ee0a0d8371c56c1f81ed188c4a983b95b9745d623f63175fc39c76",
+    "truncated": false
+  },
+  "test_blocked": {
+    "rel_path": "tests/test_workspace.py",
+    "lines": "71-98",
+    "source_sha": "5052e03a29b1b64accc1668ad5cb666195b5acbfa97923a1b023eeac2de63455",
+    "truncated": false
+  },
+  "menu_items": {
+    "rel_path": "src/ui/menu.py",
+    "lines": "19-27",
+    "source_sha": "8b47e0ddce00fd01262e53c1aa35adf9cc539cc2f39f659dd344fc22074432d6",
+    "truncated": false
+  },
+  "menu_resume": {
+    "rel_path": "src/ui/menu.py",
+    "lines": "125-142",
+    "source_sha": "8b47e0ddce00fd01262e53c1aa35adf9cc539cc2f39f659dd344fc22074432d6",
+    "truncated": false
+  },
+  "main_bare": {
+    "rel_path": "src/main.py",
+    "lines": "120-133",
+    "source_sha": "a2e6d6d9d7a623e4df7399067073a10b3cd0d24c9b8e5831fcbd702cd905207d",
+    "truncated": false
+  },
+  "review_approved": {
+    "rel_path": "src/core/review.py",
+    "lines": "56-67",
+    "source_sha": "3ce2321bdd9b6817a3e0093ad3b4b9d7ab93d0368e9df360f498df9b32b6ba8e",
+    "truncated": false
+  },
+  "review_split": {
+    "rel_path": "src/core/review.py",
+    "lines": "175-205",
+    "source_sha": "3ce2321bdd9b6817a3e0093ad3b4b9d7ab93d0368e9df360f498df9b32b6ba8e",
+    "truncated": false
+  },
+  "review_parse": {
+    "rel_path": "src/core/review.py",
+    "lines": "206-249",
+    "source_sha": "3ce2321bdd9b6817a3e0093ad3b4b9d7ab93d0368e9df360f498df9b32b6ba8e",
+    "truncated": false
+  },
+  "review_findings": {
+    "rel_path": "src/core/review.py",
+    "lines": "250-273",
+    "source_sha": "3ce2321bdd9b6817a3e0093ad3b4b9d7ab93d0368e9df360f498df9b32b6ba8e",
+    "truncated": false
+  },
+  "review_aggregate": {
+    "rel_path": "src/core/review.py",
+    "lines": "297-325",
+    "source_sha": "3ce2321bdd9b6817a3e0093ad3b4b9d7ab93d0368e9df360f498df9b32b6ba8e",
+    "truncated": false
+  },
+  "logger_event": {
+    "rel_path": "src/core/logger.py",
+    "lines": "28-45",
+    "source_sha": "ba83855ba810545c4f64c8cd2032123798e7b822565fc96c9f96b40ad3c6295e",
+    "truncated": false
+  },
+  "logger_html": {
+    "rel_path": "src/core/logger.py",
+    "lines": "115-145",
+    "source_sha": "ba83855ba810545c4f64c8cd2032123798e7b822565fc96c9f96b40ad3c6295e",
+    "truncated": false
+  },
+  "tools_writer": {
+    "rel_path": "src/core/tools.py",
+    "lines": "562-599",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "netcheck_classify": {
+    "rel_path": "src/core/netcheck.py",
+    "lines": "129-137",
+    "source_sha": "081bb5a6f13882614a6c893f051d49bf94b769365903421004bdf7980294506c",
+    "truncated": false
+  },
+  "netcheck_should": {
+    "rel_path": "src/core/netcheck.py",
+    "lines": "138-156",
+    "source_sha": "081bb5a6f13882614a6c893f051d49bf94b769365903421004bdf7980294506c",
+    "truncated": false
+  },
+  "netcheck_connectivity": {
+    "rel_path": "src/core/netcheck.py",
+    "lines": "68-114",
+    "source_sha": "081bb5a6f13882614a6c893f051d49bf94b769365903421004bdf7980294506c",
+    "truncated": false
+  },
+  "netcheck_backoff": {
+    "rel_path": "src/core/netcheck.py",
+    "lines": "167-177",
+    "source_sha": "081bb5a6f13882614a6c893f051d49bf94b769365903421004bdf7980294506c",
+    "truncated": false
+  },
+  "llm_retry": {
+    "rel_path": "src/core/llm.py",
+    "lines": "71-81",
+    "source_sha": "5fd2856e857bb625808b0d73352971bc5b8e7534ae0c644697a158e5e336a079",
+    "truncated": false
+  },
+  "progress_call": {
+    "rel_path": "src/ui/progress.py",
+    "lines": "75-80",
+    "source_sha": "57549cab07ee1272baad9d6f5250b5757d619a796dd24698a9f0fd22166ce499",
+    "truncated": false
+  },
+  "progress_result": {
+    "rel_path": "src/ui/progress.py",
+    "lines": "81-88",
+    "source_sha": "57549cab07ee1272baad9d6f5250b5757d619a796dd24698a9f0fd22166ce499",
+    "truncated": false
+  },
+  "progress_brief": {
+    "rel_path": "src/ui/progress.py",
+    "lines": "27-43",
+    "source_sha": "57549cab07ee1272baad9d6f5250b5757d619a796dd24698a9f0fd22166ce499",
+    "truncated": false
+  },
+  "loop_emit": {
+    "rel_path": "src/harness/loop.py",
+    "lines": "290-303",
+    "source_sha": "3a1e5845112344b09557333ee60da1c62ae43393339cc3fa3298c9355ced557c",
+    "truncated": false
+  },
+  "ctx_compact": {
+    "rel_path": "src/core/context.py",
+    "lines": "107-150",
+    "source_sha": "6ee29bc1a225dc3979c65d68b099358a58f9ac5e773ced02da55c267b5e80ae7",
+    "truncated": false
+  },
+  "ctx_summarize": {
+    "rel_path": "src/core/context.py",
+    "lines": "60-74",
+    "source_sha": "6ee29bc1a225dc3979c65d68b099358a58f9ac5e773ced02da55c267b5e80ae7",
+    "truncated": false
+  },
+  "ctx_nogain": {
+    "rel_path": "src/core/context.py",
+    "lines": "151-162",
+    "source_sha": "6ee29bc1a225dc3979c65d68b099358a58f9ac5e773ced02da55c267b5e80ae7",
+    "truncated": false
+  },
+  "ctx_moe": {
+    "rel_path": "src/core/context.py",
+    "lines": "259-274",
+    "source_sha": "6ee29bc1a225dc3979c65d68b099358a58f9ac5e773ced02da55c267b5e80ae7",
+    "truncated": false
+  },
+  "loop_record": {
+    "rel_path": "src/harness/orchestrator.py",
+    "lines": "744-764",
+    "source_sha": "ab4aabe028c7125dfcb470cadaa68861321be3cfbc516e9e423818f1b74ea101",
+    "truncated": false
+  },
+  "pf_dataclass": {
+    "rel_path": "src/core/profile.py",
+    "lines": "41-67",
+    "source_sha": "531aa2d5afe51f7cbdb4c4765d15d71a4670514d8bbeaaff0a5daf3a33647d6a",
+    "truncated": false
+  },
+  "pf_code": {
+    "rel_path": "src/core/profile.py",
+    "lines": "68-82",
+    "source_sha": "531aa2d5afe51f7cbdb4c4765d15d71a4670514d8bbeaaff0a5daf3a33647d6a",
+    "truncated": false
+  },
+  "pf_load": {
+    "rel_path": "src/core/profile.py",
+    "lines": "135-163",
+    "source_sha": "531aa2d5afe51f7cbdb4c4765d15d71a4670514d8bbeaaff0a5daf3a33647d6a",
+    "truncated": false
+  },
+  "pf_template": {
+    "rel_path": "src/core/profile.py",
+    "lines": "227-249",
+    "source_sha": "531aa2d5afe51f7cbdb4c4765d15d71a4670514d8bbeaaff0a5daf3a33647d6a",
+    "truncated": false
+  },
+  "pf_render": {
+    "rel_path": "src/core/profile.py",
+    "lines": "174-188",
+    "source_sha": "531aa2d5afe51f7cbdb4c4765d15d71a4670514d8bbeaaff0a5daf3a33647d6a",
+    "truncated": false
+  },
+  "loop_prompt": {
+    "rel_path": "src/harness/loop.py",
+    "lines": "161-210",
+    "source_sha": "3a1e5845112344b09557333ee60da1c62ae43393339cc3fa3298c9355ced557c",
+    "truncated": false
+  },
+  "orch_mixin": {
+    "rel_path": "src/harness/orchestrator.py",
+    "lines": "24-55",
+    "source_sha": "ab4aabe028c7125dfcb470cadaa68861321be3cfbc516e9e423818f1b74ea101",
+    "truncated": false
+  },
+  "orch_review": {
+    "rel_path": "src/harness/orchestrator.py",
+    "lines": "106-148",
+    "source_sha": "ab4aabe028c7125dfcb470cadaa68861321be3cfbc516e9e423818f1b74ea101",
+    "truncated": false
+  },
+  "orch_chunk": {
+    "rel_path": "src/harness/orchestrator.py",
+    "lines": "447-496",
+    "source_sha": "ab4aabe028c7125dfcb470cadaa68861321be3cfbc516e9e423818f1b74ea101",
+    "truncated": false
+  },
+  "res_result": {
+    "rel_path": "src/harness/results.py",
+    "lines": "13-26",
+    "source_sha": "267fac01283c39221370698bdae6e0ec34980f2b4a0013b354c6c3fb69b508e0",
+    "truncated": false
+  },
+  "cfg_migrate": {
+    "rel_path": "src/core/config.py",
+    "lines": "131-132",
+    "source_sha": "313b1b1d0bfea9ab82e004fd08ce7f007fb4d569b54c6e7cf10cd11cca7f316f",
+    "truncated": false
+  },
+  "cfg_upgrade": {
+    "rel_path": "src/core/config.py",
+    "lines": "177-221",
+    "source_sha": "313b1b1d0bfea9ab82e004fd08ce7f007fb4d569b54c6e7cf10cd11cca7f316f",
+    "truncated": false
+  },
+  "guard_reset": {
+    "rel_path": "src/core/guard.py",
+    "lines": "163-189",
+    "source_sha": "ffb6f60275db6b582036787d4ac7071ed22edf2193a9914ccbf2e60450fa226b",
+    "truncated": false
+  },
+  "guard_session": {
+    "rel_path": "src/core/guard.py",
+    "lines": "190-235",
+    "source_sha": "ffb6f60275db6b582036787d4ac7071ed22edf2193a9914ccbf2e60450fa226b",
+    "truncated": false
+  },
+  "tool_external": {
+    "rel_path": "src/core/tools.py",
+    "lines": "855-873",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "tool_target": {
+    "rel_path": "src/core/tools.py",
+    "lines": "1220-1237",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "thr_wait": {
+    "rel_path": "src/core/throttle.py",
+    "lines": "59-82",
+    "source_sha": "a64c86f7cfd350f7b2a0103dc17e927bdc8b2b29f3db0fc9d339bce572b228a5",
+    "truncated": false
+  },
+  "thr_state": {
+    "rel_path": "src/core/throttle.py",
+    "lines": "39-46",
+    "source_sha": "a64c86f7cfd350f7b2a0103dc17e927bdc8b2b29f3db0fc9d339bce572b228a5",
+    "truncated": false
+  },
+  "thr_disable": {
+    "rel_path": "src/core/throttle.py",
+    "lines": "50-54",
+    "source_sha": "a64c86f7cfd350f7b2a0103dc17e927bdc8b2b29f3db0fc9d339bce572b228a5",
+    "truncated": false
+  },
+  "task_resumable": {
+    "rel_path": "src/harness/tasks.py",
+    "lines": "162-172",
+    "source_sha": "d11bdc7153ee0a0d8371c56c1f81ed188c4a983b95b9745d623f63175fc39c76",
+    "truncated": false
+  },
+  "task_canresume": {
+    "rel_path": "src/harness/tasks.py",
+    "lines": "136-161",
+    "source_sha": "d11bdc7153ee0a0d8371c56c1f81ed188c4a983b95b9745d623f63175fc39c76",
+    "truncated": false
+  },
+  "loop_abort": {
+    "rel_path": "src/harness/loop.py",
+    "lines": "638-659",
+    "source_sha": "3a1e5845112344b09557333ee60da1c62ae43393339cc3fa3298c9355ced557c",
+    "truncated": false
+  },
+  "tool_write": {
+    "rel_path": "src/core/tools.py",
+    "lines": "928-958",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "tool_maxchars": {
+    "rel_path": "src/core/tools.py",
+    "lines": "1046-1051",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "tool_splithint": {
+    "rel_path": "src/core/tools.py",
+    "lines": "1052-1065",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "profile_research": {
+    "rel_path": "src/core/profile.py",
+    "lines": "94-108",
+    "source_sha": "531aa2d5afe51f7cbdb4c4765d15d71a4670514d8bbeaaff0a5daf3a33647d6a",
+    "truncated": false
+  },
+  "tool_plugins": {
+    "rel_path": "src/core/tools.py",
+    "lines": "347-359",
+    "source_sha": "2fba4ccb6cb167c70261c38bf39e7c6ca3ae678304de70b8b76418a25f728504",
+    "truncated": false
+  },
+  "judge_call": {
+    "rel_path": "src/core/judge.py",
+    "lines": "176-200",
+    "source_sha": "e84a12358df683c29d4f2a502aff636ef227ec5c746dc32637b6062eb1891af2",
+    "truncated": false
+  },
+  "text_check": {
+    "rel_path": "src/core/textlint.py",
+    "lines": "63-101",
+    "source_sha": "21948f242d39b01e61396e2403df2ccfbb0c98d7cd8fedfff033633d98ee9314",
+    "truncated": false
+  }
+}

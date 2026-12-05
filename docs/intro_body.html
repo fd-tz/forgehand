@@ -1,0 +1,451 @@
+<body>
+
+<!-- ===================== 封面 ===================== -->
+<section class="cover fullbleed-page">
+  <div class="topbar"></div>
+  <div class="kindrow">
+    <span class="doc-kind">PROJECT INTRO</span>
+    <span class="doc-kind blue">P4 · v__VERSION__</span>
+  </div>
+  <h1>FORGEHAND<br><span class="hl">P3–P4 增补版 · 实现说明</span></h1>
+  <div class="subtitle">Local-First Multi-Agent Coding Workshop</div>
+  <div class="module">多角色编排 · Ralph 外循环 · 沙箱 · 用户自带 Key</div>
+
+  <div class="meta-card">
+    <table>
+      <tr><td class="k">版本</td><td>P4 · v__VERSION__</td><td class="k">设计依据</td><td>设计补丁 v1.3 / P4 本地扩展</td></tr>
+      <tr><td class="k">部署形态</td><td>本地优先 Local-First</td><td class="k">平台</td><td>Windows / Linux / macOS</td></tr>
+      <tr><td class="k">模型</td><td>用户自带 DeepSeek Key</td><td class="k">作者成本</td><td>0（零运行成本）</td></tr>
+      <tr><td class="k">源码片段</td><td>本文档全部代码从真实源码抽取</td><td class="k">测试</td><td>__TEST_COUNT__ 项</td></tr>
+      <tr><td class="k">开源协议</td><td>MIT</td><td class="k">日期</td><td>2026-11-07</td></tr>
+    </table>
+  </div>
+  <div class="foot">FORGEHAND（锻匠）· PROJECT INTRO · P4 · MIT License</div>
+</section>
+
+<!-- ===================== P3 版说明 ===================== -->
+<section class="page-section force-break">
+  <h1 class="sec">P3–P4 版说明：改名与增补</h1>
+  <p>本 PDF 由 P1 版更新而来。产品名从 <strong>Agent Forge</strong> 改为
+  <strong>Forgehand（锻匠）</strong>：Forge 保留“锻造”的工程感，hand 指替你抡锤子的那只手——
+  本地工坊里的执行者。旧命令 <code class="inline">agentforge</code> 与旧环境变量
+  <code class="inline">AGENTFORGE_DEEPSEEK_KEY</code> 继续兼容，已有脚本与钥匙串记录不会失效。</p>
+
+  <p>P3 已落地的增补（对应设计补丁 v1.0 / v1.3 中可执行的部分）：</p>
+  <ul class="steps">
+    <li><strong>Prefix Caching</strong>：system prompt 拆成“稳定规则层 → 动态任务层”，
+    任务标题 / 验收标准 / 经验 / 续跑说明统一放到 <code class="inline">## 当前任务</code> 之后；
+    user 消息不再重复验收标准。</li>
+    <li><strong>素材层</strong>：<code class="inline">assets/</code> 对 single / Coder 开放写权限；
+    二进制素材只给路径，<code class="inline">read_file</code> 直接拒绝，避免乱码；
+    <code class="inline">python -m src.core.artifacts</code> 校验 PNG / GIF / OBJ。</li>
+    <li><strong>执行节奏</strong>：工具按 READ / WRITE / VERIFY / FINISH / PLAN / CLEAN
+    分组，连续 3 组全满同类判 <code class="inline">loop_detected</code>，12 组用尽判
+    <code class="inline">group_limit</code>；同一轮内读文件按内容哈希判重。</li>
+    <li><strong>续跑快照</strong>：止损时写客观段序列、最后 thinking、已读路径 + 指纹、
+    写入与验收；续跑只把快照追加到末尾 user 消息，并按指纹逐条作废过期引导。</li>
+    <li><strong>运行中控制</strong>：<code class="inline">--pause</code> /
+    <code class="inline">--instruct</code> / <code class="inline">--continue</code>
+    通过 <code class="inline">.harness/control.json</code> 在步与步之间生效。</li>
+    <li><strong>一键启动 / 实时日志</strong>：Windows 双击 <code class="inline">启动.bat</code>
+    即可进入菜单；<code class="inline">--serve</code> 在浏览器里边跑边看轨迹。</li>
+  </ul>
+
+  <p>P4 本地扩展：</p>
+  <ul class="steps">
+    <li><strong>.agentignore</strong>：工作区黑名单，读 / 写 / list_files 三层同时生效。</li>
+    <li><strong>Hooks</strong>：<code class="inline">.harness/hooks/pre_task.py</code> /
+    <code class="inline">post_task.py</code> 在任务前后执行，pre 失败会以
+    <code class="inline">hook_failed</code> 止损。</li>
+    <li><strong>MCP</strong>：<code class="inline">config.mcp.enabled=true</code> 后可调用
+    配置好的本地 stdio server；模型不能自己传命令，二进制内容只回类型。</li>
+    <li><strong>R7 回炉 / 黑板</strong>：Tester 失败可回炉 Coder 一次；结构化黑板三栏
+    注入下一轮动态 prompt。</li>
+    <li><strong>本地 Web 工作台</strong>：<code class="inline">--ui --project PATH</code>
+    打开已有项目，浏览 / 编辑 / 保存文件、建任务、运行与实时日志；只监听
+    127.0.0.1，文件 API 限制在项目目录内。</li>
+  </ul>
+
+  <div class="box warn"><span class="bt">边界</span>
+    云端版本与 PostgreSQL 按设计文档的三个前提（KMS、多租户隔离、按用户配额与审计）
+    未满足，继续本地优先；外部文生图 / 3D / 视频 API 只留 validator 与插头，
+    不接厂商 Key。这份 PDF 不把估算写成实测，代码片段仍由 G1–G5 守卫抽取。
+  </div>
+</section>
+
+<!-- ===================== 项目是什么 ===================== -->
+<section class="page-section force-break">
+  <h1 class="sec">这个项目是什么</h1>
+  <p>Forgehand（锻匠）是一个让 AI <strong>在隔离工作区里真实读写文件、跑测试、改代码</strong>的系统。它不是聊天壳子——AI 输出的是结构化 JSON 工具调用，真正碰文件系统的是工具层，而工具层由代码强制约束。</p>
+
+  <h2>起点：一个最小事实</h2>
+  <p>模型本身不会"分裂"成多个人格。真正发生的是：<strong>同一个模型被多次调用，每次套上不同的 system prompt 与独立的消息历史</strong>，在软件层表现为多个"对话体"。这决定了本项目所有问题都是<strong>工程问题</strong>，不是模型问题——因此解法是约束与流程，而不是换更强的模型碰运气。</p>
+
+  <h2>从第一版到 P3：闭环先跑通，再谈效率</h2>
+  <div class="kpi">
+    <div class="c"><div class="n">4</div><div class="l">个执行角色（Planner / Coder / Tester / Reviewer）</div></div>
+    <div class="c"><div class="n">12</div><div class="l">个可用工具</div></div>
+    <div class="c"><div class="n">__TEST_COUNT__</div><div class="l">项测试</div></div>
+    <div class="c"><div class="n">0</div><div class="l">作者运行成本</div></div>
+  </div>
+  <p>P0/P1 先证明<strong>一个完整任务（如"做一个贪吃蛇"）能从任务文件出发，真的改代码、真的跑测试、真的被验收</strong>；
+  P2 扩展到调研 / 写作场景；P3 再处理成本与交互——顺序不能反，否则改完只能靠猜。</p>
+
+  <div class="box warn"><span class="bt">三条声明</span>
+    <strong>平台</strong>：Windows / Linux / macOS 都能跑。沙箱分三档 ——
+    Unix 用 <code class="inline">rlimit</code>、Windows 用 <strong>Job Object</strong>（ctypes 零依赖，不装 pywin32），
+    都不行时降级为 <code class="inline">timeout-only</code>。
+    降级可见（<code class="inline">limits_enforced=False</code>），不假装生效。<br>
+    <strong>费用</strong>：token 由用户自带 Key 承担；静态托管与域名<strong>不在免费范围内</strong>，P3 仍只做本地导出。<br>
+    <strong>能力</strong>：自我迭代是作者的开发工作流，不是面向用户的功能；合并与 push 永远由人工完成。
+  </div>
+</section>
+
+<!-- ===================== 工作方式 ===================== -->
+<section class="page-section force-break">
+  <h1 class="sec">它怎么工作</h1>
+  <p>核心是 <strong>Ralph 外循环</strong>：一个原子任务 = 一轮，轮末上下文清零，靠文件系统接力。这样长任务不会因上下文腐烂而越跑越傻。</p>
+
+  <div class="arch">
+    <div class="layer">
+      <div class="lh">Ralph 外循环（跨轮持久）</div>
+      <div class="nodes">
+        <div class="node">tasks.json<br>任务与验收标准</div>
+        <div class="node alt">progress.md<br>上轮做到哪</div>
+        <div class="node">lessons.md<br>经验（去重限量）</div>
+      </div>
+    </div>
+    <div class="flow">▼ 每轮取一个 pending 任务 ▼</div>
+    <div class="layer">
+      <div class="lh">单轮执行（上下文每轮清零）</div>
+      <div class="nodes">
+        <div class="node">① LLM 输出 JSON 工具调用</div>
+        <div class="node alt">② 工具层执行（白名单+权限+沙箱）</div>
+        <div class="node">③ 结果回灌，超 2000 字外置</div>
+      </div>
+    </div>
+    <div class="flow">▼ 最多 12 步或主动 finish ▼</div>
+    <div class="layer">
+      <div class="lh">验收与收尾</div>
+      <div class="nodes">
+        <div class="node">跑验收命令<br>通过才标 done</div>
+        <div class="node alt">写 progress + 一条 lessons</div>
+        <div class="node">丢弃消息历史<br>进入下一轮</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>核心工具</h2>
+  <table class="data">
+    <tr><th style="width:20%">工具</th><th style="width:44%">作用</th><th style="width:36%">约束</th></tr>
+    <tr><td><code class="inline">read_file</code></td><td>读工作区内文件</td><td>路径越界拒绝；敏感文件（.env / 私钥）拒绝</td></tr>
+    <tr><td><code class="inline">write_file</code></td><td>写文件</td><td>按角色白名单硬拦截；敏感文件拒绝</td></tr>
+    <tr><td><code class="inline">list_files</code></td><td>列目录</td><td>跳过 .git / 缓存 / node_modules</td></tr>
+    <tr><td><code class="inline">run_tests</code></td><td>沙箱内跑 pytest</td><td>CPU 30s / 内存 512MB / 进程 64 / 超时 30s；输出压缩</td></tr>
+    <tr><td><code class="inline">web_search</code><br><code class="inline">web_fetch</code></td><td>联网搜索 / 抓取网页正文</td><td><strong>按次计费不耗 token</strong>；空结果不计费；正文强制外置 + 注入防护包裹</td></tr>
+    <tr><td><code class="inline">finish</code></td><td>声明本轮完成</td><td>给出结论摘要</td></tr>
+  </table>
+
+  <h2>四条硬止损</h2>
+  <table class="data">
+    <tr><th style="width:34%">护栏</th><th style="width:30%">默认阈值</th><th style="width:36%">触发后</th></tr>
+    <tr><td>单任务 token</td><td>__PER_TASK_TOKENS__</td><td rowspan="4">抛出结构化 abort：<strong>原因 + 已完成 + 待办 + 建议 + 可否续预算</strong>，任务标为 blocked，绝不静默继续烧钱</td></tr>
+    <tr><td>轮次上限</td><td>8 轮</td></tr>
+    <tr><td>连续相同错误</td><td>3 次</td></tr>
+    <tr><td>按次计费调用</td><td>100 次（联网专用）</td></tr>
+  </table>
+</section>
+
+<h1 class="sec">P4 后续轮次（R33–R42）：把「能用」补成「敢交付」</h1>
+<p>P4 之后没有新开主线，全部是同一工作集里的收口：先让安装目录、版本、回放、投影、插件真正接通，再把文件层不变量写硬，最后补启动体验与本地化。</p>
+<table class="num">
+<tr><th>轮次</th><th>做了什么</th><th>用户能感知的变化</th></tr>
+<tr><td>R33–R35</td><td>安装目录工作区回退、链尾投影、插件事件、回放边界</td><td>点「打开文件夹/看作品/运行作品」不再 WinError 2；投影 HTML 可交互；回放按任务过滤</td></tr>
+<tr><td>R36–R38</td><td>启动画面、文件层不变量（版本锚点 / expected_version / 原子写）</td><td>双击不再像卡死；拿旧版改新文件会被拒绝并回传最新内容，不再静默覆盖</td></tr>
+<tr><td>R39–R40</td><td>Tk 进度窗 + splash 重叠</td><td>双击后一直有进度提示，splash 关闭前进度窗已显示，不出现空白空档</td></tr>
+<tr><td>R41</td><td>大文件编辑上限 512KB/2MB → 16MB/16MB</td><td>大文件能打开；&gt;1.5MB 自动关闭高亮/补全但可编辑保存</td></tr>
+<tr><td>R42</td><td>对话模型自选 + 7 种界面语言 + 插件语言包</td><td>默认 DeepSeek，可切 OpenAI/智谱/通义/Kimi/自定义；中文/英/日/韩/西/法/德，插件可加语言</td></tr>
+</table>
+<p>这一段的共同判据仍是「链还走不走」：进度条、语言、模型选择都不改主链，只把用户入口和文件层边界补厚；六项接线一行未动。</p>
+
+<!--CODE_CHAPTERS-->
+
+<!-- ===================== 文档守卫 ===================== -->
+<section class="page-section force-break">
+  <h1 class="sec">文档本身也要有守卫</h1>
+  <p>本文档里的<strong>每一段代码都是从真实源码抽取的</strong>，不是手工抄写。理由很实际：手工抄一定会漂移，而这类错误最隐蔽——文档看着没问题，读者照着做却是错的。</p>
+
+  <p>抽取器 <code class="inline">docs/snippets.py</code> 带五道守卫，任一不满足即 FAIL，<strong>绝不静默产出旧内容</strong>：</p>
+
+  <table class="data">
+    <caption>表：文档守卫清单</caption>
+    <tr><th style="width:10%">编号</th><th style="width:26%">守卫</th><th style="width:64%">防的是什么</th></tr>
+    <tr><td>G1</td><td>锚点存在性</td><td>指定的函数/变量在源码里必须找得到。改名或删函数会立刻报错，而不是抽出一个空块</td></tr>
+    <tr><td>G2</td><td>片段非空</td><td>抽出来是空字符串就失败，避免文档里出现一片空白的"代码"</td></tr>
+    <tr><td>G3</td><td>长度上限</td><td>超过 50 行则截断并<strong>显式标记"已截断"</strong>，防止把整个文件塞进文档</td></tr>
+    <tr><td>G4</td><td>HTML 转义</td><td><code class="inline">&lt; &gt; &amp;</code> 必须转义，否则会破坏页面结构甚至截断正文</td></tr>
+    <tr><td>G5</td><td>指纹一致性</td><td>manifest 记录每个源文件 sha256；源码改了而文档没重建，<code class="inline">--check</code> 直接报"文档需重建"</td></tr>
+  </table>
+
+  <div class="box note"><span class="bt">怎么用</span>
+    <code class="inline">python docs/build_intro_pdf.py</code> —— 抽取 → 填充 → 渲染质检 → 出 PDF，任一步失败即非 0 退出。<br>
+    <code class="inline">python docs/snippets.py --check</code> —— 只校验源码与 manifest 是否一致，适合随手确认文档有没有过期。
+  </div>
+
+  <div class="box warn"><span class="bt">为什么值得为文档单做一层</span>这个项目本身就是靠"用代码强制约束"来换取稳定性的。如果它自己的文档靠手抄维护，那是同一类问题在自己身上重演——<strong>工具要能管住 Agent，也该管住自己的文档</strong>。</div>
+</section>
+
+<!-- ===================== Windows Job Object ===================== -->
+<section class="page-section force-break">
+  <h1 class="sec">跨平台沙箱：Windows 不再是二等公民</h1>
+  <p class="lead">沙箱分三档，<code class="inline">CommandResult.backend</code> 标明实际生效的那一档 ——
+    降级必须可见，不能假装限制生效。</p>
+
+  <table class="data">
+    <caption>表：三档沙箱能力对照</caption>
+    <tr><th style="width:16%">backend</th><th style="width:26%">平台</th><th style="width:14%">CPU</th><th style="width:14%">内存</th><th style="width:14%">进程数</th><th style="width:16%">超时 / 截断</th></tr>
+    <tr><td><code class="inline">rlimit</code></td><td>Linux / macOS</td><td>生效</td><td>生效</td><td>生效</td><td>生效</td></tr>
+    <tr><td><code class="inline">job</code></td><td>Windows（Win10 1607+）</td><td>生效</td><td>生效</td><td>生效</td><td>生效</td></tr>
+    <tr><td><code class="inline">timeout-only</code></td><td>降级兜底</td><td>—</td><td>—</td><td>—</td><td>生效</td></tr>
+  </table>
+
+  <p>与平台无关、始终生效的有五类：路径白名单（防 <code class="inline">../</code> 穿越）、
+    敏感文件拦截、按角色的写权限拦截、命令超时、输出截断。</p>
+
+  <h2>为什么不用 pywin32</h2>
+  <p>pywin32 是重量级依赖，在精简 Python 与部分 CI 上装不上 ——
+    <strong>一旦装不上，整个沙箱就跟着不可用</strong>。
+    <code class="inline">ctypes</code> 是标准库，代价是手写几个结构体，换来的是"装上项目就能用"。</p>
+
+  <div class="box note"><span class="bt">失败一律降级</span>
+    Job 创建失败、或进程分配失败（父进程已在 Job 且系统不支持嵌套），
+    都返回 <code class="inline">None</code> / <code class="inline">False</code>，
+    由 <code class="inline">run_command</code> 落到 <code class="inline">timeout-only</code> 分支 ——
+    沙箱绝不让主流程崩掉。
+  </div>
+
+  <h2>Windows 上额外拿到的一件事</h2>
+  <p>子进程创建带 <code class="inline">CREATE_NO_WINDOW</code>：
+    跑批任务时不会弹出控制台黑框。这是 Windows 上特有的体验问题，顺手一起解决。</p>
+
+  <div class="box warn"><span class="bt">降级原因与对策</span>
+    Job Object 不可用的常见原因：系统早于 Windows 10 1607（不支持嵌套 Job），
+    或父进程已在某个 Job 中（部分 CI 环境）。
+    降级时会写清原因，需要完整沙箱可用 <strong>WSL</strong>。<br>
+    确认当前档位：<code class="inline">python bootstrap.py</code> 或
+    <code class="inline">python -m src.main --version</code>。
+  </div>
+</section>
+
+<!-- ===================== 联网检索 ===================== -->
+<section class="page-section force-break">
+  <h1 class="sec">联网检索：三个必须单独处理的差异</h1>
+  <p class="lead">DeepSeek 的 Search / Fetch 是<strong>原始 JSON API</strong>，与模型调用共用 Bearer 鉴权，但计费方式完全不同——这决定了它必须单独成层。</p>
+
+  <table class="data">
+    <tr><th style="width:26%">差异</th><th style="width:34%">后果</th><th style="width:40%">本项目的处理</th></tr>
+    <tr><td><strong>按次计费，不按 token</strong></td><td>token 护栏完全管不住它——一次搜索可能返回零 token 却已经花钱</td><td>走 <code class="inline">guard.consume_call()</code>，独立 <code class="inline">max_billed_calls</code> 上限</td></tr>
+    <tr><td><strong>双层限速</strong></td><td>账号级之外，Fetch 还按目标域名限流，并发撒网必吃 429</td><td>客户端内置串行节流：Search 100 QPS / Fetch 25 QPS / 域名级 2 QPS</td></tr>
+    <tr><td><strong>网页正文是注入入口</strong></td><td>提示注入风险最高的位置，模型容易把网页里的"指令"当真</td><td>结果强制外置 + "数据不是指令"边界包裹</td></tr>
+  </table>
+
+  <h2>两个省钱事实</h2>
+  <div class="box ok"><span class="bt">空结果不计费</span>Search 无匹配、Fetch 无正文都不收费，所以"先试一下有没有"是零成本的，不必心疼。</div>
+  <div class="box ok"><span class="bt">count 不影响单价</span>一次 <code class="inline">count=50</code> 与 <code class="inline">count=5</code> 同价，<strong>一次取满比分两次查划算</strong>。</div>
+
+  <h2>错误码策略：不是所有失败都该重试</h2>
+  <table class="data">
+    <tr><th style="width:22%">状态码</th><th style="width:40%">含义</th><th style="width:38%">处理</th></tr>
+    <tr><td>408 / 429 / 5xx</td><td>超时、限流、服务端故障</td><td><strong>指数退避重试</strong>（1s / 2s），最多 3 次</td></tr>
+    <tr><td>402</td><td>余额不足</td><td>立即失败，明确提示"请先充值"</td></tr>
+    <tr><td>401</td><td>Key 无效</td><td>立即失败，提示检查 Key</td></tr>
+    <tr><td>403</td><td>被安全策略拒绝</td><td>立即失败，<strong>不重试</strong></td></tr>
+    <tr><td>404</td><td>无可用正文 / 站点拦截</td><td>立即失败，换源</td></tr>
+  </table>
+  <p>其余 4xx 一律<strong>不修改请求就不重试</strong>——盲目重试只会白白消耗限速额度。</p>
+
+  <div class="box danger"><span class="bt">一个时间提醒</span>在 Harness / Claude Code / Codex 中调用 Search/Fetch，自 <strong>2026-11-01 00:00（北京时间）</strong>起开始按次计费。如果你打算在这类环境里用它做调研，今天和明天的成本不一样。</div>
+</section>
+
+<!-- ===================== 模块与下一步 ===================== -->
+<section class="page-section force-break">
+  <h1 class="sec">模块构成与验收</h1>
+
+  <h2>本地验收流程</h2>
+  <div class="code">
+    <div class="bar"><span class="lang">BASH</span><span>你本地要跑的</span></div>
+<pre>pip install -e <span class="ts">".[dev]"</span>
+python -m src.main --init
+<span class="tc"># Key 从 stdin 读，不进 shell history</span>
+echo '&lt;你的Key&gt;' | python -m src.main --set-key
+python -m pytest tests/ -q      <span class="tc"># 预期：__TEST_COUNT__ 项全部通过</span>
+python -m src.main --status     <span class="tc"># 预期：看到 T-001 [pending]</span>
+python bootstrap.py             <span class="tc"># 预期：环境完整</span>
+python -m src.main --run        <span class="tc"># 唯一会花钱的一步</span>
+python -m src.main              <span class="tc"># 不带参数 = 进交互式菜单，不用记指令</span>
+
+<span class="tc"># 文档守卫：确认本文档没有过期</span>
+python docs/snippets.py --check</pre>
+  </div>
+
+  <div class="box warn"><span class="bt">你需要补的素材</span>T-001 里的 <code class="inline">assert_points</code> 目前是示例，开工前请替换成你真正要断言的行为。没有真实断言点，验收命令全绿也可能是<strong>假绿</strong>。</div>
+
+  <h2>下一步（按优先级，不要跳）</h2>
+  <table class="data">
+    <tr><th style="width:12%">阶段</th><th style="width:52%">内容</th><th style="width:36%">为什么在这个位置</th></tr>
+    <tr><td><strong>P0</strong></td><td>单 Agent + Ralph + tasks.json + 测试钩子 + 自带 Key<em>（已完成）</em></td><td>没跑通闭环就加自迭代，等于让不稳定的系统改自己</td></tr>
+    <tr><td><strong>P1</strong></td><td>Planner / Coder / Tester / Reviewer 串行编排；角色化写权限；按任务隔离工作区；交互式菜单<em>（已完成）</em></td><td>质量跃升的关键；写代码的人不能验收自己</td></tr>
+    <tr><td><strong>P2</strong></td><td>ResearchProfile / WritingProfile、LLM-as-a-Judge 验收器、文字 lint、工具拆成"核心 + 场景插件"<em>（已完成）</em></td><td>这时才跳出代码场景，成为通用 Agent</td></tr>
+    <tr><td><strong>P3</strong></td><td><strong>① 缓存命中率观测</strong> → <strong>② Prefix Caching</strong> → <strong>③ 暂停 / 补充指令</strong> → <strong>④ assets 素材层 + 一键启动</strong><em>（已完成）</em>；批量只读调用、<code class="inline">--serve</code> 实时日志待做</td><td>顺序不能反：先让成本可观测，再动优化。否则改完只能靠猜，而猜错方向的代价是真金白银跑几次任务</td></tr>
+    <tr><td><strong>P4</strong></td><td>MCP（Model Context Protocol）接入，工具层彻底通用化；云端版本（需三个前提齐备）</td><td>前提不满足就不启动，维持本地优先</td></tr>
+  </table>
+
+  <div class="box ok"><span class="bt">已完成 · Windows 完整沙箱</span>P4 原计划的"Windows 支持"已在 P1 提前完成：用 <strong>Job Object</strong>（ctypes 直调 Win32，零第三方依赖）实现 CPU 时间 / 内存 / 活跃进程数全生效，不是"降级运行"。这不是加分项 —— 主流 harness 在 Windows 上跑测试普遍会撞 <code class="inline">PermissionError [WinError 5]</code>，是别人做不好而我们做成了的地方。</div>
+
+  <h2>缓存命中率基线：对方 96%，我们此前无从观测</h2>
+
+  <p>主流 harness 实测<strong>缓存命中率 96%</strong> —— 这解释了前面那组"150 万 token 只花 ¥0.17"：绝大部分输入按命中价（约一折）计。</p>
+
+  <p>我们此前<strong>连这个数都没采</strong>，于是"prompt 分层到底有没有效果"只能靠感觉。现在已补上观测：</p>
+
+  <ul class="steps">
+    <li><code class="inline">llm.py</code> 解析各家 <code class="inline">usage</code> 里的命中字段（<code class="inline">prompt_tokens_details.cached_tokens</code> 或 <code class="inline">prompt_cache_hit_tokens</code>），<strong>没有就记 0，不猜</strong></li>
+    <li><code class="inline">guard.cache_hit_ratio</code> 算命中率，收尾行直接显示：<code class="inline">缓存命中 80%</code></li>
+    <li>每次模型调用另记 per-call 日志（prompt / completion / cached），这样能拿 A/B 数据说话，而不是"感觉省了"</li>
+  </ul>
+
+  <div class="box ok"><span class="bt">这是 P3 第 ① 项，观测部分已完成</span>先能看见，才谈得上优化。</div>
+
+  <h2>关于"改成纯英文会不会对 agent 更友好"</h2>
+
+  <div class="box warn"><span class="bt">结论</span><strong>收益有限，且优先级低于"前缀稳定"。分层处理即可。</strong></div>
+
+  <table class="data">
+    <tr><th style="width:22%">维度</th><th style="width:78%">判断</th></tr>
+    <tr><td>token 效率</td><td>英文确实略省（中文约 1.5–2 字/token，英文约 4 字符/token），但<strong>只影响 prompt 里那几百 token</strong>，而我们的大头是代码与历史</td></tr>
+    <tr><td>模型稳定性</td><td>训练语料英文占多数，纯英文指令遵循可能略稳；但 DeepSeek 中英双语都强，差距不大</td></tr>
+    <tr style="background:#fff8e6"><td><strong>关键洞察</strong></td><td><strong>代码本身已经是英文</strong>。对代码任务，prompt 语言只影响"角色 / 规则"那一小块；真正的大头是代码内容（英文）和任务描述（用户写的中文）</td></tr>
+    <tr><td>用户体验</td><td>用户写任务、写验收标准用中文更自然。全改英文等于逼用户翻译</td></tr>
+    <tr style="background:#fdecea"><td><strong>最大风险</strong></td><td>若 prompt 改英文而任务内容仍是中文，可能造成输出语言混乱</td></tr>
+  </table>
+
+  <p><strong>建议的分层做法：</strong></p>
+
+  <ol class="steps">
+    <li><strong>系统层</strong>（角色定义 / 硬规则 / 工具说明）：可英文化，省 token 且稳定</li>
+    <li><strong>内容层</strong>（任务标题 / 验收标准 / 经验）：保持中文，那是用户输入，不该强制翻译</li>
+    <li><strong>优先级</strong>：<code class="inline">前缀稳定 &gt; 语言</code>。system prompt 固定住（不论中英），缓存就能命中 —— 这比纠结用哪种语言重要得多</li>
+  </ol>
+
+  <p>验证方式：现在有了 <code class="inline">cached_tokens</code> 观测，可以直接 A/B 测一次中英文 prompt，<strong>用数字决定，不用猜</strong>。</p>
+
+  <h2>优化路线（按收益排序，来自离线模拟）</h2>
+
+  <p>模拟结论：token −73%、费用 −72%、墙钟 −59%（<strong>上限估计</strong>，保守预期是减半）。</p>
+
+  <table class="data">
+    <tr><th style="width:6%">#</th><th style="width:34%">改动</th><th style="width:32%">收益</th><th style="width:28%">风险</th></tr>
+    <tr style="background:#eafaf1"><td>1</td><td><strong>自适应节流</strong>（3s 固定 → 失败才退避）</td><td>墙钟 −30s/任务</td><td>极低，<strong>已做</strong></td></tr>
+    <tr><td>2</td><td>工具表按"角色 + 场景"裁剪</td><td>730→约 400 token/次</td><td>低</td></tr>
+    <tr><td>3</td><td>一轮执行全部 <code class="inline">tool_calls</code> + <code class="inline">tool_choice</code></td><td>少 2–5 次往返</td><td>中（改循环）</td></tr>
+    <tr style="background:#fff8e6"><td>4</td><td><strong><code class="inline">apply_patch</code></strong> 替代整文件重写</td><td>输出 165→33 token</td><td>中（新工具）</td></tr>
+    <tr><td>5</td><td>压缩阈值 60K→24K + 接线 <code class="inline">per_call_tokens</code></td><td>防长任务爆预算</td><td>中</td></tr>
+    <tr><td>6</td><td>Reviewer 分片上限 / 非 git 回退上限</td><td>避免巨额审查</td><td>低</td></tr>
+  </table>
+
+  <div class="box danger"><span class="bt">不建议做的（会反向增加总成本）</span>把 <code class="inline">max_context_chars</code> 压太小 → 模型丢上下文反复返工；关掉 Reviewer → 质量关静默失效；简单调小 <code class="inline">MAX_TOOL_STEPS</code> → 频繁撞 <code class="inline">step_limit</code> 再续跑，更贵。</div>
+
+  <h2>成本效率基线：我们付了 5.5 倍单价（实测）</h2>
+
+  <p>两组实测对照，趋势一致：</p>
+
+  <table class="data">
+    <tr><th style="width:20%">指标</th><th style="width:26%">主流 harness</th><th style="width:26%">我们</th><th style="width:28%">差距</th></tr>
+    <tr><td><strong>A 组</strong> token</td><td>1,500,000</td><td>800,000</td><td>0.53×</td></tr>
+    <tr style="background:#fff8e6"><td><strong>A 组</strong> 花费</td><td>¥0.17</td><td>¥0.50</td><td><strong>2.9×</strong></td></tr>
+    <tr style="background:#fdecea"><td><strong>A 组</strong> 单价</td><td><strong>¥0.113 / M</strong></td><td><strong>¥0.625 / M</strong></td><td><span style="color:#c0392b"><strong>5.5×</strong></span></td></tr>
+    <tr><td>B 组 token</td><td>607,759</td><td>113,365</td><td>—</td></tr>
+    <tr><td>B 组 花费</td><td>¥0.12</td><td>¥0.135</td><td>—</td></tr>
+    <tr><td>B 组 单价</td><td>¥0.197 / M</td><td>¥1.19 / M</td><td>6.0×</td></tr>
+  </table>
+
+  <div class="box danger"><span class="bt">反过来看</span>跑同样的 <strong>150 万 token</strong>，他们花 ¥0.17，我们要花 <strong>¥0.94</strong>。按 12 元额度算，他们的效率能跑约 <strong>1.06 亿</strong> token，我们只有约 <strong>1900 万</strong>。<br><br>这不是"优化一点点"，是量级差异 —— <strong>同样的钱能干 5.5 倍的活</strong>。</div>
+
+  <h3>为什么差这么多</h3>
+
+  <p>DeepSeek 输入原价约 ¥2/M，<strong>缓存命中约 ¥0.2/M</strong>（约一折）。对方 ¥0.113/M 比命中价还低，说明其输入 token 绝大部分按命中价（甚至更低）计；我们 ¥0.625/M 落在原价与命中价之间 —— 典型的<strong>部分命中、部分付全价</strong>。</p>
+
+  <p>三条主因，按嫌疑排序：</p>
+
+  <table class="data">
+    <tr><th style="width:28%">主因</th><th style="width:14%">性质</th><th style="width:58%">说明</th></tr>
+    <tr style="background:#fdecea"><td>system prompt 混了动态字段</td><td><strong>主犯</strong></td><td>缓存按前缀<strong>逐字节</strong>匹配，只要第 800 个字符变了后面全废。而现在 <code class="inline">task_title</code>、<code class="inline">acceptance</code>、<code class="inline">resume_note</code>（"这是第 N 次续跑…"）都混在稳定规则里 —— <strong>每次请求都是全新前缀，命中率接近 0</strong>。一轮 12 步就是 12 次付全价</td></tr>
+    <tr><td>输出 token 不打折</td><td>次犯<br><em>省不掉</em></td><td>缓存只对输入生效。我们是写代码（T-003 输出 21,500 token），对方多是读代码 + 跑检查。这部分是硬成本</td></tr>
+    <tr><td>请求次数多、单次上下文小</td><td>可优化</td><td>对方 13 次请求装了 607K（≈46K/次）；我们单轮 12 步，往返越碎，重发次数越多</td></tr>
+  </table>
+
+  <h3>预期收益（保守估计）</h3>
+
+  <table class="data">
+    <tr><th style="width:34%">项</th><th style="width:30%">现在</th><th style="width:36%">改后（估）</th></tr>
+    <tr><td>输入 91,865</td><td>¥2/M 全价</td><td>80% 按 ¥0.2/M</td></tr>
+    <tr><td>输出 21,500</td><td>¥2/M</td><td><strong>不变</strong></td></tr>
+    <tr style="background:#eafaf1"><td><strong>单次总计</strong></td><td><strong>¥0.135</strong></td><td><strong>约 ¥0.05–0.08（降 40–60%）</strong></td></tr>
+  </table>
+
+  <div class="box warn"><span class="bt">别高估</span>到不了对方的 ¥0.113/M —— 输出那部分硬成本在，而我们天然输出更多（写 vs 读）。这是估算，不是承诺。</div>
+
+  <h3>推进顺序：先观测，再动手</h3>
+
+  <ol class="steps">
+    <li><strong>加 <code class="inline">cached_tokens</code> 观测</strong>（约 30 行，零风险）→ 拿到基线命中率</li>
+    <li><strong>prompt 分层</strong>（稳定规则层 + 动态任务层）→ 看命中率从 X% 涨到 Y%</li>
+    <li><strong>批量只读调用</strong>（减往返）→ 最后做</li>
+  </ol>
+
+  <p>DeepSeek <code class="inline">usage</code> 里返回 <code class="inline">prompt_tokens_details.cached_tokens</code>，解析两行即可在收尾看到：</p>
+
+  <pre>轮次 1 | token 113365/100000 | 缓存命中 0% | ≈¥0.135</pre>
+
+  <div class="box ok"><span class="bt">为什么先观测</span>先能看见，才谈得上优化。第 1 步做完，第 2 步的效果<strong>立刻可见</strong>；反过来先改再测，就只能靠猜 —— 而猜错方向的代价是真金白银跑几次任务。</div>
+
+  <h2>向 DeepSeek 工程实践吸取什么（贯穿各阶段）</h2>
+
+  <p>DeepSeek 能低成本跑通，靠的不是某一项技术，而是<strong>对系统瓶颈的极致拆解</strong>。这份纪律可以直接搬 —— 但要先分清哪些是模型架构（抄不了），哪些是工程手法（能抄）。</p>
+
+  <table class="data">
+    <tr><th style="width:20%">DeepSeek 的招</th><th style="width:16%">性质</th><th style="width:34%">我们的对应</th><th style="width:30%">状态</th></tr>
+    <tr><td>MLA 压缩 KV Cache</td><td>模型架构<br><em>抄不了</em></td><td>上下文外置：长文本落盘，历史里只留摘要 + 路径</td><td><strong>已做</strong>（压缩降幅 79.5%）</td></tr>
+    <tr><td>MoE 稀疏激活</td><td>模型架构<br><em>抄不了</em></td><td>按角色裁剪工具与经验，只把相关的送进 prompt</td><td><strong>已做</strong></td></tr>
+    <tr><td>纯 RL 而非堆 SFT</td><td>训练策略</td><td><code class="inline">lessons.md</code>：从每次失败沉淀可执行规则</td><td><strong>已做</strong></td></tr>
+    <tr><td>DualPipe 消除空转</td><td>集群设施<br><em>抄不了</em></td><td>请求节流 + 单写者串行，消除等待与冲突</td><td><strong>已做</strong>（v1.8.0）</td></tr>
+    <tr><td>分层存储<br>（显存 / 内存 / SSD）</td><td>工程手法</td><td><code class="inline">.agent_cache/</code> 外置 + 上下文只留摘要</td><td><strong>已做</strong></td></tr>
+    <tr style="background:#fff8e6"><td><strong>Prefix Caching</strong><br>重复前缀按折扣计价</td><td>工程手法<br><strong>最值钱</strong></td><td><strong>prompt 拆两层</strong>：稳定规则层 + 动态任务层</td><td><span style="color:#c0392b"><strong>待做</strong>（P3 首位）</span></td></tr>
+    <tr style="background:#fff8e6"><td>MTP 一次确认多个 token</td><td>工程手法</td><td><strong>批量只读调用</strong>：一次往返拿回多个文件</td><td><span style="color:#c0392b"><strong>待做</strong>（P3）</span></td></tr>
+  </table>
+
+  <div class="box warn"><span class="bt">为什么 Prefix Caching 排第一</span>我们每轮都重发 system prompt，而它现在混进了随任务变的任务标题、随轮次变的续跑提示 —— <strong>每次前缀都不同，缓存永远命中不了</strong>，等于每轮都在为重复的"角色定义 + 硬规则"付全价。一轮 12 步就是 12 次重发。把稳定层剥离出来后，这部分输入成本可降一个数量级，<strong>而且不改变任何执行语义</strong>。</div>
+
+  <div class="box danger"><span class="bt">别提前引入复杂度</span>DeepSeek 是 671B 超大规模，分布式优化有回报；我们是本地工程工具。批量只读调用一上来就做，很可能重演"多对话体总失败"—— <strong>写操作必须保持串行</strong>，单写者令牌不能破。</div>
+
+  <h2>界面：从主流 harness 吸取的三层信息架构</h2>
+
+  <p>主流 harness 的界面看着干净，是因为<strong>每块只回答一个问题</strong>，不多不少：</p>
+
+  <table class="data">
+    <tr><th style="width:22%">区域</th><th style="width:26%">回答什么</th><th style="width:52%">我们的状态</th></tr>
+    <tr><td>左侧工作区 / 会话列表</td><td><strong>你在哪</strong></td><td>已有（菜单第 1 项查看任务状态）</td></tr>
+    <tr><td>中间轨迹时间线</td><td><strong>发生了什么</strong></td><td>已有（<code class="inline">--logs</code> 生成 timeline.html），但<strong>跑完才渲染</strong></td></tr>
+    <tr><td>底部输入 + 状态条</td><td><strong>当前什么状态</strong></td><td>已有（过程展示 + token / 花费 / 耗时）</td></tr>
+  </table>
+
+  <p><strong>真正的差距只有一条：实时。</strong>要补上就得起本地 HTTP server（标准库 <code class="inline">http.server</code> 足够），前端轮询或 SSE 拉最新事件。它是"另一个进程"，要处理端口占用 —— 与 v0.1 争论过的"双实例"是同一件事。</p>
+
+  <div class="box ok"><span class="bt">分两步走，别一次上 Web UI</span>① 先把 <code class="inline">--logs</code> 的成品质量提到那个水平（只动渲染，零风险）→ ② 再加 <code class="inline">--serve</code>：跑任务时顺带起本地 server，浏览器开着看轨迹，<strong>复用现成 logger 数据，不改循环结构</strong>。</div>
+
+  <div class="box danger"><span class="bt">阶段铁律</span>先出 MVP，跑通一个完整任务闭环，<strong>再加自迭代能力</strong>。顺序搞反 = 不稳定的系统自己改自己 → 越改越烂 → 还不如自己写。</div>
+
+  <div class="box ok"><span class="bt">最后</span>现在就写代码，别等 GitHub 注册好。这个项目的价值不在"自动化一切"，而在于你亲手设计了一个能长时间、低成本、安全地自主工作的系统。</div>
+</section>
+
+</body>

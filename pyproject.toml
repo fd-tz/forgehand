@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forgehand"
+version = "2.4.0"
+license = {text = "PolyForm Noncommercial 1.0.0"}
+description = "Forgehand（锻匠）· 本地优先的多智能体编程工坊 · 用户自带 Key"
+requires-python = ">=3.10"
+dependencies = [
+    "keyring>=24.0",
+]
+
+[project.optional-dependencies]
+# pytest 跑测试；pypdf 仅用于重建/校验 PDF（可选，缺失时页数校验自动跳过）
+# ruff 用于验收时的静态检查 —— 测试只能证明"能跑"，挡不住垃圾代码
+dev = ["pytest>=7.4", "pypdf>=3.0", "ruff>=0.4"]
+# 独立窗口：pywebview 在 Windows 上走 WebView2（系统组件），不启动浏览器。
+desktop = ["pywebview>=5.0"]
+# 打 exe：见 packaging/README.md
+exe = ["pyinstaller>=6.0"]
+
+[project.scripts]
+forgehand = "src.main:main"
+# 旧命令名保留为别名：已有脚本 / 快捷方式不会因为改名立刻失效。
+agentforge = "src.main:main"
+
+[tool.setuptools]
+packages = ["src", "src.core", "src.harness", "src.ui"]
+
+# prompt 模板是运行必需的数据文件，必须随包分发（exe 里靠 runtime 读取）。
+# 不写这一段的话，`pip install .` 装出来的版本会缺模板，退回无占位符的兜底。
+[tool.setuptools.package-data]
+"src" = ["prompts/*.md", "prompts/roles/*.md", "prompts/scenes/*.md",
+         "ui/assets/*.png", "ui/samples/*/*.html", "ui/samples/*/sample.json",
+         "ui/plugins/*/*", "ui/plugins/*.md", "ui/vendor/codemirror/*.js",
+         "ui/vendor/codemirror/*.css", "ui/vendor/codemirror/mode/*/*.js",
+         "ui/vendor/codemirror/addon/*/*.js", "ui/vendor/codemirror/addon/*/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    # anyio 4.14.x 的 pytest 插件在 pytest 9 上触发的弃用告警，与本项目代码无关
+    # （anyio 4.15+ 已修复，可直接 pip install -U anyio 后删掉这条）。
+    # 只按 message 精确抑制这一条，不做全局 ignore —— 全局 ignore 会连真问题一起掩盖。
+    "ignore:.*CallSpec2.*",
+]
+
+# 验收用的静态检查规则。选中这三条的理由：
+#   F401 未使用的 import        —— AI 常留下一堆试过的 import
+#   F841 未使用的局部变量       —— AI 常为了"消掉告警"加 del x / x = {} 之类的垃圾
+#   E722 裸 except:             —— 静默吞掉所有异常，错误永远查不出来
+# 只选这三条而不是全开：规则越多越容易被风格问题淹没，真正挡垃圾的就这几条。
+[tool.ruff.lint]
+select = ["F401", "F841", "E722"]

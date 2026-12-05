@@ -1,0 +1,17 @@
+# 不想让 Agent 碰的文件 / 目录（相对工作区）
+# 语法近似 .gitignore：注释、目录后缀 /、**、单文件 glob。
+.env
+.env.*
+.key_store
+*.pem
+*.key
+config.json
+.harness/
+.worktrees/
+.agent_cache/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.venv/
+venv/

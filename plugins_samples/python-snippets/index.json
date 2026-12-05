@@ -1,0 +1,26 @@
+{
+  "id": "python-snippets",
+  "name": "Python 常用片段",
+  "type": "snippets",
+  "language": "python",
+  "license": "MIT",
+  "origin": "local",
+  "owner": "Forgehand",
+  "items": [
+    {
+      "trigger": "pathlib",
+      "insert": "from pathlib import Path\n",
+      "detail": "路径库"
+    },
+    {
+      "trigger": "dataclass",
+      "insert": "from dataclasses import dataclass\n",
+      "detail": "数据类"
+    },
+    {
+      "trigger": "pytesttmp",
+      "insert": "def test_x(tmp_path):\n    assert tmp_path\n",
+      "detail": "pytest 临时目录"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "model": {
+    "provider": "deepseek",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "timeout_seconds": 120,
+    "max_output_tokens": 4096,
+    "tool_choice": "auto",
+    "max_total_backoff_seconds": 60
+  },
+  "role": "single",
+  "workspace": "./.worktrees/task-001",
+  "context": {
+    "externalize_threshold": 2000,
+    "compact_at": 0.7,
+    "keep_recent_turns": 4,
+    "max_context_chars": 24000
+  },
+  "cache": {
+    "enabled": true,
+    "dir": "./.agent_cache",
+    "max_dir_mb": 200
+  },
+  "review": {
+    "max_chunk_chars": 8000,
+    "max_chunks": 4,
+    "max_total_chars": 32000
+  },
+  "rework": {
+    "enabled": true,
+    "max_attempts": 1,
+    "max_retries": 3,
+    "auto_repairs": 1,
+    "tdd": false
+  },
+  "hooks": {
+    "enabled": true,
+    "timeout_seconds": 30
+  },
+  "mcp": {
+    "enabled": false,
+    "timeout_seconds": 30,
+    "servers": {}
+  },
+  "judge": {
+    "enabled": true,
+    "min_score": 0.7,
+    "max_chars": 12000,
+    "max_output_tokens": 3000
+  },
+  "budget": {
+    "per_task_tokens": 150000,
+    "per_call_tokens": 8000,
+    "max_rounds": 8,
+    "max_tool_steps": 12,
+    "stop_on_repeat_error": 3,
+    "max_billed_calls": 100,
+    "soft_warn_ratio": 0.8,
+    "max_session_tokens": 600000,
+    "price_prompt_per_m": 1.0,
+    "price_completion_per_m": 2.0,
+    "max_cost_yuan": 1.0,
+    "max_wall_minutes": 30
+  },
+  "export": {
+    "enabled": true,
+    "desktop_dir": "",
+    "open_after_export": false
+  },
+  "lint": {
+    "ai_check": true,
+    "text_check": true
+  },
+  "sandbox": {
+    "cpu_seconds": 30,
+    "memory_mb": 512,
+    "max_processes": 64,
+    "timeout_seconds": 30,
+    "network": false,
+    "max_file_chars": 6000
+  },
+  "git": {
+    "auto_commit": false,
+    "auto_push": false
+  },
+  "writer": {
+    "single_writer": true,
+    "token_timeout_seconds": 600
+  },
+  "logging": {
+    "enabled": true,
+    "dir": "./.agent_logs",
+    "level": "INFO",
+    "visualize": true,
+    "max_days": 14
+  },
+  "ui": {
+    "desktop_notifications": true,
+    "window": "auto",
+    "width": 1440,
+    "height": 900,
+    "welcome_seen": false
+  },
+  "runtime": {
+    "python": ""
+  },
+  "holes": {
+    "ASSETS_WRITE": true,
+    "ENV_PREFIX": true,
+    "EXT_RETRIEVE": true,
+    "PY_INLINE": true,
+    "INLINE_COMPLETION": false
+  },
+  "web": {
+    "enabled": true,
+    "count": 10,
+    "need_content": false,
+    "timeout_seconds": 60,
+    "max_retries": 4,
+    "search_qps": 100,
+    "fetch_qps": 25,
+    "per_domain_qps": 2
+  },
+  "endpoint_profiles": {},
+  "active_profile": ""
+}
