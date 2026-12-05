@@ -27,8 +27,8 @@ Copyright (c) 2026 Forgehand Contributors
 
 请把商品链接、店铺名、截图、聊天记录和对方使用的版本信息发到：
 
-- GitHub Issues：<https://github.com/fd-tz/forgehand/issues>
-- QQ：`2668552318`
+- QQ：`2668552318`（优先，小号，不定时看）
+- 仓库：<https://github.com/fd-tz/forgehand>（仅作记录，不保证及时查看 Issues）
 
 作者会优先做三件事：
 
@@ -40,5 +40,4 @@ Copyright (c) 2026 Forgehand Contributors
 
 - 本文件不是法律意见，也不替代正式商业合同；
 - 开源/源码可见不等于放弃著作权；
-- 许可证能提供法律依据，但不能在技术上阻止所有人复制；
-- 真正的商业版本应独立闭源、加授权校验和代码签名，不把完整源码交给付费用户。
+- 许可证能提供法律依据，但不能在技术上阻止所有人复制。

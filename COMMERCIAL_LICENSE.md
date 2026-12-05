@@ -22,9 +22,8 @@
 
 ## 联系方式
 
-- QQ：`2668552318`
-- GitHub Issues：<https://github.com/fd-tz/forgehand/issues>
-- 仓库：<https://github.com/fd-tz/forgehand>
+- QQ：`2668552318`（优先，小号，不定时看）
+- 仓库：<https://github.com/fd-tz/forgehand>（仅作记录，不保证及时查看 Issues）
 
 请说明：公司/团队名称、使用人数、使用场景、是否需要分发或私有部署。
 
