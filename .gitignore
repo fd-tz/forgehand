@@ -30,3 +30,4 @@ official_private_key.json
 .ruff_cache/
 Thumbs.db
 desktop.ini
+*.mp4
