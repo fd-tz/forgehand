@@ -27,6 +27,7 @@ def test_ui_serves_file_api_and_blocks_traversal(tmp_path):
     project = tmp_path / "proj"
     project.mkdir()
     (project / "hello.txt").write_text("v1", encoding="utf-8")
+    (project / "sub").mkdir()
     server = UIServer(tmp_path, cfgmod.load_config(), project=project, port=0)
     base = server.start()
     try:
@@ -36,8 +37,11 @@ def test_ui_serves_file_api_and_blocks_traversal(tmp_path):
         assert state["desktop_notifications"] is True
         entries = json.loads(request(base, "/api/files"))["entries"]
         assert any(e["name"] == "hello.txt" for e in entries)
-        browse = json.loads(request(base, "/api/browse?path=" + quote(str(tmp_path))))
-        assert browse["current"] and any(d["name"] == "proj" for d in browse["dirs"])
+        browse = json.loads(request(base, "/api/browse?path="))
+        assert browse["current"] == ""
+        assert any(d["name"] == "sub" for d in browse["dirs"])
+        with pytest.raises(urllib.error.HTTPError):
+            request(base, "/api/browse?path=" + quote(str(tmp_path)))
         assert json.loads(request(base, "/api/file?path=hello.txt"))["content"] == "v1"
 
         request(base, "/api/file", "POST",

@@ -125,6 +125,27 @@ def is_inline_python(parts: list[str]) -> bool:
     return any(str(item).strip() == "-c" for item in parts[1:3])
 
 
+ALLOWED_PY_MODULES = frozenset({"pytest", "py_compile"})
+
+
+def check_python_args(parts: list[str]) -> str | None:
+    """拦截 python -m pip / -m http.server 等危险模块。
+
+    -c 由 PY_INLINE 洞控制；这里额外管住 -m 模块，避免验收命令
+    借标准库启动包管理器或 HTTP 服务。
+    """
+    if not parts or program_name(parts[0]) not in ("python", "python3", "py"):
+        return None
+    for index, item in enumerate(parts[1:], start=1):
+        if str(item) != "-m":
+            continue
+        module = str(parts[index + 1]) if index + 1 < len(parts) else ""
+        if module not in ALLOWED_PY_MODULES:
+            return (f"不允许的 Python 模块：-m {module or '（空）'}；"
+                    f"只允许 {', '.join(sorted(ALLOWED_PY_MODULES))}")
+    return None
+
+
 # 只加真正能提速的参数。**不要加 `-p no:cacheprovider`**：
 # `--lf` 正是由 cacheprovider 插件提供的，禁用插件后 pytest 会直接
 # 报 `unrecognized arguments: --lf`，导致所有任务验收失败（实测确认）。

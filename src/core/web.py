@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import ipaddress
 import json
+import socket
 import time
 import urllib.error
 import urllib.request
@@ -132,10 +133,26 @@ def validate_url(url: str) -> str:
         addr = ipaddress.ip_address(bare)
     except ValueError:
         addr = None
-    if addr is not None and (addr.is_private or addr.is_loopback or addr.is_link_local
-                             or addr.is_reserved or addr.is_unspecified or addr.is_multicast):
+    if addr is not None and _blocked_ip(addr):
         raise WebError("SSRF 防护：拒绝内网、回环、链路本地地址")
+    # 域名解析到真实 IP 后再拦一次；只查字面 IP 挡不住 DNS 指向内网。
+    try:
+        infos = socket.getaddrinfo(host, None, proto=socket.IPPROTO_TCP)
+    except socket.gaierror as exc:
+        raise WebError(f"无法解析域名: {host}") from exc
+    for info in infos:
+        try:
+            resolved = ipaddress.ip_address(info[4][0])
+        except ValueError:
+            continue
+        if _blocked_ip(resolved):
+            raise WebError("SSRF 防护：域名解析到内网或保留 IP 地址")
     return url
+
+
+def _blocked_ip(addr) -> bool:
+    return bool(addr.is_private or addr.is_loopback or addr.is_link_local
+                or addr.is_reserved or addr.is_unspecified or addr.is_multicast)
 
 
 def validate_query(query: str) -> str:

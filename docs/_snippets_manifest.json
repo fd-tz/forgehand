@@ -122,7 +122,7 @@
   "loop_verify": {
     "rel_path": "src/harness/verification.py",
     "lines": "46-97",
-    "source_sha": "acbfa3f3eaf52027b356a3e76dc0931858bf4cc20eb96d8b7774caef6c85cc02",
+    "source_sha": "6178d95687ec6fb5f64c6e6e12c34b295a62b37731723b10d027d9837548d532",
     "truncated": false
   },
   "loop_progress": {
@@ -163,20 +163,20 @@
   },
   "web_guard_head": {
     "rel_path": "src/core/web.py",
-    "lines": "38-42",
-    "source_sha": "27d0e1cda856da610c3c309aab472d70c3980e776ca01ce3a7e1953bd6b1df18",
+    "lines": "39-43",
+    "source_sha": "8cd8fc2c26a3297ddd846d0428353039f40705086c6f58360b92925346e327da",
     "truncated": false
   },
   "web_format_page": {
     "rel_path": "src/core/web.py",
-    "lines": "227-232",
-    "source_sha": "27d0e1cda856da610c3c309aab472d70c3980e776ca01ce3a7e1953bd6b1df18",
+    "lines": "244-249",
+    "source_sha": "8cd8fc2c26a3297ddd846d0428353039f40705086c6f58360b92925346e327da",
     "truncated": false
   },
   "web_limiter": {
     "rel_path": "src/core/web.py",
-    "lines": "55-70",
-    "source_sha": "27d0e1cda856da610c3c309aab472d70c3980e776ca01ce3a7e1953bd6b1df18",
+    "lines": "56-71",
+    "source_sha": "8cd8fc2c26a3297ddd846d0428353039f40705086c6f58360b92925346e327da",
     "truncated": false
   },
   "tools_web_search": {
@@ -218,13 +218,13 @@
   "config_get": {
     "rel_path": "src/core/config.py",
     "lines": "333-364",
-    "source_sha": "3b4666741318728db071d60c51cba5ca4ead7123e8b4bbfb6f98e46b32501378",
+    "source_sha": "89f8d1de08e706dcdead19bca8cfb4e63c89593c45bbcb622416a83bc63d09e7",
     "truncated": false
   },
   "config_redact": {
     "rel_path": "src/core/config.py",
     "lines": "365-369",
-    "source_sha": "3b4666741318728db071d60c51cba5ca4ead7123e8b4bbfb6f98e46b32501378",
+    "source_sha": "89f8d1de08e706dcdead19bca8cfb4e63c89593c45bbcb622416a83bc63d09e7",
     "truncated": false
   },
   "llm_chat": {
@@ -241,20 +241,20 @@
   },
   "web_url": {
     "rel_path": "src/core/web.py",
-    "lines": "114-140",
-    "source_sha": "27d0e1cda856da610c3c309aab472d70c3980e776ca01ce3a7e1953bd6b1df18",
+    "lines": "115-152",
+    "source_sha": "8cd8fc2c26a3297ddd846d0428353039f40705086c6f58360b92925346e327da",
     "truncated": false
   },
   "web_search": {
     "rel_path": "src/core/web.py",
-    "lines": "256-287",
-    "source_sha": "27d0e1cda856da610c3c309aab472d70c3980e776ca01ce3a7e1953bd6b1df18",
+    "lines": "273-304",
+    "source_sha": "8cd8fc2c26a3297ddd846d0428353039f40705086c6f58360b92925346e327da",
     "truncated": false
   },
   "config_key": {
     "rel_path": "src/core/config.py",
     "lines": "312-332",
-    "source_sha": "3b4666741318728db071d60c51cba5ca4ead7123e8b4bbfb6f98e46b32501378",
+    "source_sha": "89f8d1de08e706dcdead19bca8cfb4e63c89593c45bbcb622416a83bc63d09e7",
     "truncated": false
   },
   "main_stdin": {
@@ -584,13 +584,13 @@
   "cfg_migrate": {
     "rel_path": "src/core/config.py",
     "lines": "131-132",
-    "source_sha": "3b4666741318728db071d60c51cba5ca4ead7123e8b4bbfb6f98e46b32501378",
+    "source_sha": "89f8d1de08e706dcdead19bca8cfb4e63c89593c45bbcb622416a83bc63d09e7",
     "truncated": false
   },
   "cfg_upgrade": {
     "rel_path": "src/core/config.py",
     "lines": "177-221",
-    "source_sha": "3b4666741318728db071d60c51cba5ca4ead7123e8b4bbfb6f98e46b32501378",
+    "source_sha": "89f8d1de08e706dcdead19bca8cfb4e63c89593c45bbcb622416a83bc63d09e7",
     "truncated": false
   },
   "guard_reset": {

@@ -23,6 +23,27 @@ def _plugins(root: Path) -> Path:
     return Path(root) / "plugins"
 
 
+
+def _safe_target(root: Path, plugin_id: str) -> Path:
+    """把插件 id 解析到 plugins/ 内；拒绝绝对路径、..、分隔符和空 id。"""
+    raw = str(plugin_id or "").strip()
+    if not raw or raw in (".", "..") or "/" in raw or "\\" in raw:
+        raise ValueError("插件 ID 非法")
+    base = _plugins(root).resolve()
+    target = (base / raw).resolve()
+    if target == base or not target.is_relative_to(base):
+        raise ValueError("插件 ID 包含非法路径穿越")
+    return target
+
+
+def _current_official(folder: Path) -> bool:
+    """按当前包内 signature.sig 现场验签，不信任 .installed.json 缓存。"""
+    try:
+        return plugin_signature.verify(folder)
+    except (ValueError, OSError):
+        return False
+
+
 def _temp(root: Path, token: str) -> Path:
     return Path(root) / TEMP_NAME / token
 
@@ -52,7 +73,7 @@ def install(root: Path, token: str) -> dict:
         raise ValueError("导入会话已过期，请重新选择 ZIP")
     manifest = inspect_manifest(temp)
     official = plugin_signature.verify(temp)
-    target = _plugins(root) / manifest["id"]
+    target = _safe_target(root, str(manifest["id"]))
     if target.exists():
         raise ValueError(f"插件已安装：{manifest['id']}")
     _plugins(root).mkdir(parents=True, exist_ok=True)
@@ -77,15 +98,15 @@ def listing(root: Path) -> list[dict]:
             meta = json.loads((folder / ".installed.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
+        # 徽章只看当前文件夹里的 signature.sig；重装/改名/换 id 不迁移旧缓存。
+        meta = dict(meta)
+        meta["official"] = _current_official(folder)
         rows.append(meta)
     return rows
 
 
 def remove(root: Path, plugin_id: str) -> bool:
-    base = _plugins(root).resolve()
-    target = (base / str(plugin_id or "")).resolve()
-    if base not in target.parents:
-        raise ValueError("插件路径越界")
+    target = _safe_target(root, plugin_id)
     if not target.exists():
         return False
     shutil.rmtree(target)
@@ -93,9 +114,11 @@ def remove(root: Path, plugin_id: str) -> bool:
 
 
 def icon(root: Path, plugin_id: str) -> tuple[bytes, str] | None:
-    target = (_plugins(root) / str(plugin_id or "") / "icon.png").resolve()
-    base = _plugins(root).resolve()
-    if base not in target.parents or not target.is_file() or target.stat().st_size > 512 * 1024:
+    try:
+        target = _safe_target(root, plugin_id) / "icon.png"
+    except ValueError:
+        return None
+    if not target.is_file() or target.stat().st_size > 512 * 1024:
         return None
     return target.read_bytes(), "image/png"
 

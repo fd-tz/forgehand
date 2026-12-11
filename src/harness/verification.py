@@ -236,6 +236,9 @@ class VerificationMixin:
         problem = verifymod.check_program(parts, had_env=bool(env))
         if problem:
             return False, f"$ {command}\n[FAIL {problem}]"
+        problem_py = verifymod.check_python_args(parts)
+        if problem_py:
+            return False, f"$ {command}\n[FAIL {problem_py}]"
         inline = verifymod.is_inline_python(parts)
         if inline:
             problem_inline = self._hole_error(holes.PY_INLINE, cfg, command)

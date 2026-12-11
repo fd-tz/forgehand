@@ -33,4 +33,6 @@ def test_auth_rejects_bad_origin():
 
     # 浏览器同源 POST 会带 Origin；这里单独覆盖 Sec-Fetch-Site 分支。
     h["Sec-Fetch-Site"] = "same-origin"
+    assert webauth.authorized(h, (127, 8787), token, True, "POST") is False
+    h["X-Forgehand-CSRF"] = "1"
     assert webauth.authorized(h, (127, 8787), token, True, "POST") is True

@@ -919,7 +919,7 @@ let logsCollapsed=false,lastRunning=false;
 const fmtK=n=>n>=1000000?(n/1000000).toFixed(1)+"M":n>=1000?(n/1000).toFixed(1)+"K":String(n||0);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
-async function api(path,opts){const r=await fetch(path,opts||{});const t=await r.text();let d;try{d=JSON.parse(t)}catch(e){d={error:t}}if(!r.ok||d.error)throw new Error(d.error||r.status);return d}
+async function api(path,opts){opts=opts||{};opts.headers=Object.assign({'X-Forgehand-CSRF':'1'},opts.headers||{});const r=await fetch(path,opts);const t=await r.text();let d;try{d=JSON.parse(t)}catch(e){d={error:t}}if(!r.ok||d.error)throw new Error(d.error||r.status);return d}
 function post(path,data){return api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data||{})})}
 async function refreshAll(){await refreshState();await loadFiles();await refreshLogs();await refreshEvents(true)}
 const MODEL_PRESETS={
@@ -2180,7 +2180,7 @@ function welcomeOnLeave(){
  try{
   if(navigator.sendBeacon){navigator.sendBeacon('/api/welcome');return}
  }catch(e){}
- try{fetch('/api/welcome',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:'{}'}).catch(()=>{})}catch(e){}
+ try{fetch('/api/welcome',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-Forgehand-CSRF':'1'},body:'{}'}).catch(()=>{})}catch(e){}
 }
 window.addEventListener('pagehide',welcomeOnLeave);
 window.addEventListener('beforeunload',welcomeOnLeave);

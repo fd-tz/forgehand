@@ -96,28 +96,23 @@ class UIServer:
                             "is_dir": item.is_dir()})
         return entries
     def browse(self, path: str = "") -> dict[str, Any]:
-        """目录选择器：只列目录，不读文件；空路径时 Windows 列盘符。"""
-        if not path:
-            if os.name == "nt":
-                dirs = [{"name": f"{letter}:\\",
-                         "path": f"{letter}:\\"}
-                        for letter in string.ascii_uppercase
-                        if Path(f"{letter}:\\").exists()]
-            else:
-                dirs = [{"name": "主目录", "path": str(Path.home())}]
-            return {"current": "", "dirs": dirs}
-        target = Path(path).expanduser().resolve()
+        """只浏览当前项目内的目录；不再列盘符或任意绝对路径。"""
+        target = self.safe_path(path) if path else self.project
         if not target.is_dir():
             raise ValueError(f"不是目录: {target}")
+        current = "" if target == self.project else target.relative_to(self.project).as_posix()
         dirs = []
         try:
             for item in sorted(target.iterdir(), key=lambda p: p.name.lower()):
-                if item.is_dir():
-                    dirs.append({"name": item.name, "path": str(item)})
+                if item.is_dir() and item.name not in SKIP_DIRS:
+                    dirs.append({"name": item.name,
+                                 "path": item.relative_to(self.project).as_posix()})
         except OSError as exc:
             raise ValueError(f"无法读取目录: {exc}") from exc
-        parent = str(target.parent) if target.parent != target else ""
-        return {"current": str(target), "parent": parent, "dirs": dirs}
+        parent = ""
+        if target != self.project:
+            parent = target.parent.relative_to(self.project).as_posix() or ""
+        return {"current": current, "parent": parent, "dirs": dirs}
     def read_file(self, rel: str) -> str:
         target = self.safe_path(rel)
         if not target.is_file():
@@ -546,13 +541,12 @@ class UIServer:
     def handler(self):
         outer = self
         class Handler(BaseHTTPRequestHandler):
+            def end_headers(self) -> None: webauth.security_headers(self); super().end_headers()
             def _json(self, data: Any, status: int = 200) -> None:
                 body = json.dumps(data, ensure_ascii=False).encode("utf-8")
                 self.send_response(status)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.send_header("Cache-Control", "no-store")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
+                self.send_header("Content-Type", "application/json; charset=utf-8"); self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", str(len(body))); self.end_headers()
                 self.wfile.write(body)
             def _read_json(self) -> dict:
                 if outer.auth_required and "application/json" not in self.headers.get("Content-Type", ""):
@@ -602,6 +596,7 @@ class UIServer:
                             parts[1] if len(parts) > 1 else "", outer.project)
                         self.send_response(200)
                         self.send_header("Content-Type", content_type)
+                        self.send_header("Content-Disposition", 'attachment; filename="preview.html"' if content_type.startswith("text/html") else "inline")
                         self.send_header("Content-Length", str(len(body)))
                         self.send_header("Cache-Control", "no-store")
                         self.end_headers()

@@ -57,6 +57,9 @@ def authorized(headers, server_address, token: str, required: bool,
     if method.upper() in SAFE_METHODS:
         return True
 
+    # 浏览器不能跨站伪造自定义头；要求它比只靠 Referer 更硬。
+    if str(headers.get("X-Forgehand-CSRF", "")) != "1":
+        return False
     if fetch_site in ("same-origin", "none"):
         return True
     referer = str(headers.get("Referer", "") or "")
@@ -67,3 +70,19 @@ def authorized(headers, server_address, token: str, required: bool,
             if base.startswith(prefix):
                 return True
     return False
+
+
+CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; "
+       "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+       "object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+
+
+def security_headers(handler) -> None:
+    """给所有 HTTP 响应加基础安全头；页面内联脚本需要 unsafe-inline。"""
+    for name, value in (
+        ("X-Content-Type-Options", "nosniff"),
+        ("X-Frame-Options", "DENY"),
+        ("Referrer-Policy", "no-referrer"),
+        ("Content-Security-Policy", CSP),
+    ):
+        handler.send_header(name, value)

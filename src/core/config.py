@@ -104,7 +104,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     # 固定小洞（CHG-25）：每个例外可单独关，出问题时关一个口子就行，
     # 不用回滚整条权限逻辑。表本身在 src/core/holes.py，这里是覆盖开关。
     "holes": {"ASSETS_WRITE": True, "ENV_PREFIX": True,
-              "EXT_RETRIEVE": True, "PY_INLINE": True,
+              "EXT_RETRIEVE": True, "PY_INLINE": False,
               "INLINE_COMPLETION": False},
     # ui：Web 工作台。desktop_notifications 用系统原生弹窗提醒硬止损。
     # window：独立窗口形态 —— auto / webview / app / browser（见 core/desktop.py）。

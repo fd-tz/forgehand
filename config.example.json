@@ -108,7 +108,7 @@
     "ASSETS_WRITE": true,
     "ENV_PREFIX": true,
     "EXT_RETRIEVE": true,
-    "PY_INLINE": true,
+    "PY_INLINE": false,
     "INLINE_COMPLETION": false
   },
   "web": {
