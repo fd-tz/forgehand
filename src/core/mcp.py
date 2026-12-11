@@ -15,6 +15,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from . import sandbox
+
 
 class MCPError(RuntimeError):
     """MCP 调用失败。"""
@@ -42,8 +44,8 @@ class _Server:
                 command, cwd=str(self.cwd),
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE, text=True, bufsize=1,
-                env={**os.environ,
-                     **{str(k): str(v) for k, v in (self.spec.get("env") or {}).items()}},
+                env=sandbox._safe_env(
+                    {str(k): str(v) for k, v in (self.spec.get("env") or {}).items()}),
             )
         except OSError as exc:
             raise MCPError(f"MCP server {self.name} 启动失败: {exc}") from exc

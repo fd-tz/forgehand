@@ -270,6 +270,45 @@ def init_config() -> Path:
     return CONFIG_PATH
 
 
+def _dpapi(data: bytes, protect: bool) -> bytes:
+    """用 Windows DPAPI 加/解密（当前用户作用域）。
+
+    keyring 不可用时，旧实现把 Key base64 后写盘，等同于明文。DPAPI 让
+    同一台机器的其他用户无法直接还原；同一用户下的恶意进程仍可调用
+    CryptUnprotectData，这是 Windows 用户级密钥存储的边界，文档不能假装
+    它是硬件保管库。
+    """
+    import ctypes
+    from ctypes import wintypes
+
+    class DATA_BLOB(ctypes.Structure):
+        _fields_ = [("cbData", wintypes.DWORD),
+                    ("pbData", ctypes.POINTER(ctypes.c_char))]
+
+    def blob(raw: bytes):
+        buf = ctypes.create_string_buffer(raw)
+        return DATA_BLOB(len(raw), ctypes.cast(buf, ctypes.POINTER(ctypes.c_char)))
+
+    crypt32 = ctypes.WinDLL("crypt32", use_last_error=True)
+    fn = crypt32.CryptProtectData if protect else crypt32.CryptUnprotectData
+    fn.argtypes = [ctypes.POINTER(DATA_BLOB), wintypes.LPCWSTR,
+                   ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+                   wintypes.DWORD, ctypes.POINTER(DATA_BLOB)]
+    fn.restype = wintypes.BOOL
+    src = blob(data)
+    dst = DATA_BLOB()
+    if protect:
+        ok = fn(ctypes.byref(src), None, None, None, None, 1, ctypes.byref(dst))
+    else:
+        ok = fn(ctypes.byref(src), None, None, None, None, 1, ctypes.byref(dst))
+    if not ok:
+        raise OSError(ctypes.get_last_error(), "DPAPI 调用失败")
+    try:
+        return ctypes.string_at(dst.pbData, dst.cbData)
+    finally:
+        ctypes.windll.kernel32.LocalFree(dst.pbData)
+
+
 def set_api_key(key: str, account: str = "deepseek") -> str:
     """写入 Key，返回实际使用的存储方式（keyring 或 file）。"""
     if keyring is not None:
@@ -278,7 +317,11 @@ def set_api_key(key: str, account: str = "deepseek") -> str:
             return "keyring"
         except Exception:
             pass  # 无可用钥匙串后端时降级，原因在下面统一说明
-    encoded = base64.b64encode(key.encode("utf-8")).decode("ascii")
+    if os.name == "nt":
+        raw = _dpapi(key.encode("utf-8"), True)
+        encoded = "dpapi:" + base64.b64encode(raw).decode("ascii")
+    else:
+        encoded = "plain:" + base64.b64encode(key.encode("utf-8")).decode("ascii")
     FALLBACK_KEY_FILE.write_text(encoded, encoding="utf-8")
     if os.name == "posix":
         os.chmod(FALLBACK_KEY_FILE, 0o600)
@@ -304,7 +347,14 @@ def get_api_key(account: str = "deepseek") -> str:
             pass
 
     if FALLBACK_KEY_FILE.is_file():
-        return base64.b64decode(FALLBACK_KEY_FILE.read_text(encoding="utf-8")).decode("utf-8")
+        stored = FALLBACK_KEY_FILE.read_text(encoding="utf-8").strip()
+        if stored.startswith("dpapi:"):
+            raw = base64.b64decode(stored[6:])
+            return _dpapi(raw, False).decode("utf-8")
+        if stored.startswith("plain:"):
+            return base64.b64decode(stored[6:]).decode("utf-8")
+        # 兼容旧版无前缀的 base64 文件
+        return base64.b64decode(stored).decode("utf-8")
 
     raise RuntimeError(
         f"未找到 API Key。请执行：python -m src.main --set-key <你的Key>\n"

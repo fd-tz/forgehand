@@ -2150,9 +2150,10 @@ function initDock(){
  });
 }
 function runCode(mode){
+ if(!confirm('运行会以你的本机身份执行当前 .py 文件，并可能修改项目。只运行你信任的代码。继续？'))return;
  openDock('run');
  const body=$('runBody');body.textContent='运行中…';
- post('/api/exec',{path:currentFile,mode}).then(d=>{
+ post('/api/exec',{path:currentFile,mode,confirm:'yes'}).then(d=>{
   body.textContent='';
   const head=document.createElement('div');head.className=d.ok?'ok':'err';
   head.textContent=`$ ${d.command||''}\n退出码 ${d.code} · ${d.seconds}s\n`;

@@ -54,10 +54,9 @@ class UIServer:
             raw_project = self.root / raw_project
         self.project = raw_project.resolve()
         self.auth_token = webauth.new_token()
-        self.auth_required = bool(getattr(sys, "frozen", False)
-                                  and config.get("ui", {}).get("auth", True))
-        self.port = port
-        self.lock = threading.Lock()
+        # FH-02: 正常 --ui（8787）和打包版强制鉴权；port=0 仅供测试。
+        self.auth_required = bool(config.get("ui", {}).get("auth", True) and (getattr(sys, "frozen", False) or port != 0))
+        self.port = port; self.lock = threading.Lock()
         self.runner: threading.Thread | None = None
         self.running = False
         self.current_task_id = ""
@@ -567,7 +566,7 @@ class UIServer:
                 return data if isinstance(data, dict) else {}
             def _authorized(self) -> bool:
                 return webauth.authorized(self.headers, self.server.server_address,
-                                          outer.auth_token, outer.auth_required)
+                                          outer.auth_token, outer.auth_required, self.command)
             def do_GET(self) -> None:      # noqa: N802
                 parsed = urlparse(self.path)
                 query = parse_qs(parsed.query)
@@ -734,6 +733,7 @@ class UIServer:
                     elif self.path == "/api/window": self._json({"ok": True, "url": outer.open_window()})
                     elif self.path == "/api/complete": self._json(outer.complete(str(data.get("prefix", "")), str(data.get("suffix", "")), str(data.get("path", ""))))
                     elif self.path == "/api/assist": self._json(outer.assist(str(data.get("mode", "explain")), str(data.get("code", "")), str(data.get("path", "")), str(data.get("diagnostics", "")), int(data.get("line") or 0)))
+                    elif self.path == "/api/exec" and str(data.get("confirm", "")) != "yes": self._json({"error": "运行需要二次确认"}, 400)
                     elif self.path == "/api/exec": self._json({"ok": True, **runner.run_route(outer.project, str(data.get("path", "")), str(data.get("mode", "file")))})
                     elif self.path == "/api/pick-folder": self._json({"ok": True, "path": picker.folder(picker.safe_initial(str(data.get("path", ""))))})
                     elif self.path == "/api/pick-file":

@@ -7,10 +7,11 @@
 """
 from __future__ import annotations
 
-import subprocess
 import sys
 import time
 from pathlib import Path
+
+from ..core import sandbox
 
 MAX_OUTPUT = 20_000
 RUN_TIMEOUT = 30
@@ -29,20 +30,19 @@ def _python() -> str:
 
 
 def _run(args: list[str], cwd: Path, timeout: int) -> dict:
+    """通过 sandbox 执行：清洗环境变量并套 CPU/内存/进程上限。
+
+    FH-01/FH-04 的 PoC 依赖“/api/exec 直接 subprocess、继承完整环境”；
+    这里复用 Agent 验收同一条沙箱路径，编辑器运行不再比验收更宽松。
+    """
     started = time.time()
-    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     try:
-        proc = subprocess.run(
-            args, cwd=str(cwd), capture_output=True, text=True,
-            encoding="utf-8", errors="replace", timeout=timeout,
-            creationflags=flags,
+        result = sandbox.run_command(
+            args, Path(cwd), timeout=timeout,
+            max_output_chars=MAX_OUTPUT,
         )
-        code, out, err = proc.returncode, proc.stdout, proc.stderr
-    except subprocess.TimeoutExpired as exc:
-        code = -9
-        out = (exc.stdout or "") if isinstance(exc.stdout, str) else ""
-        err = f"超时（>{timeout}s），已终止"
-    except OSError as exc:
+        code, out, err = result.returncode, result.stdout, result.stderr
+    except sandbox.SandboxError as exc:
         return {"ok": False, "code": -1, "stdout": "",
                 "stderr": f"启动失败: {exc}", "seconds": 0.0}
     return {"ok": code == 0, "code": code,

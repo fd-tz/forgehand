@@ -35,12 +35,17 @@ def verify(folder: Path) -> bool:
     raw = sig_path.read_bytes()
     if len(raw) != KEY_BYTES:
         raise ValueError("签名长度不正确")
+    if KEY_BYTES < 256 or PUBLIC_E < 3 or PUBLIC_E % 2 == 0:
+        raise ValueError("内置公钥参数不安全")
     signature = int.from_bytes(raw, "big")
-    if signature >= PUBLIC_N:
+    if signature <= 1 or signature >= PUBLIC_N:
         raise ValueError("签名数值越界")
     em = pow(signature, PUBLIC_E, PUBLIC_N).to_bytes(KEY_BYTES, "big")
     t = SHA256_DIGEST_INFO + package_digest(folder)
-    expected = b"\x00\x01" + b"\xff" * (KEY_BYTES - len(t) - 3) + b"\x00" + t
+    ps_len = KEY_BYTES - len(t) - 3
+    if ps_len < 8:
+        raise ValueError("签名填充长度不足")
+    expected = b"\x00\x01" + b"\xff" * ps_len + b"\x00" + t
     if not hmac.compare_digest(em, expected):
         raise ValueError("签名校验失败：官方包被篡改或伪造")
     return True

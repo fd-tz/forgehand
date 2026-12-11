@@ -53,6 +53,11 @@ def test_validate_url_rejects_credentials():
 def test_validate_url_rejects_no_host():
     with pytest.raises(web.WebError, match="host"):
         web.validate_url("https:///a")
+    for url in ("http://127.0.0.1:8787/api/state", "http://localhost:8787/",
+                "http://169.254.169.254/latest/meta-data/", "http://10.0.0.1/",
+                "http://192.168.1.1/", "http://[::1]/", "http://0.0.0.0/"):
+        with pytest.raises(web.WebError, match="SSRF"):
+            web.validate_url(url)
 
 
 def test_validate_url_rejects_too_long():

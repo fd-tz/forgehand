@@ -12,6 +12,7 @@
 """
 from __future__ import annotations
 
+import ipaddress
 import json
 import time
 import urllib.error
@@ -123,6 +124,17 @@ def validate_url(url: str) -> str:
         raise WebError(f"url 缺少 host: {url}")
     if parsed.username or parsed.password:
         raise WebError("url 不得携带用户名或密码")
+    host = (parsed.hostname or "").strip().lower().rstrip(".")
+    bare = host
+    if bare in ("localhost", "metadata.google.internal") or bare.endswith(".localhost"):
+        raise WebError("SSRF 防护：拒绝本机/元数据地址")
+    try:
+        addr = ipaddress.ip_address(bare)
+    except ValueError:
+        addr = None
+    if addr is not None and (addr.is_private or addr.is_loopback or addr.is_link_local
+                             or addr.is_reserved or addr.is_unspecified or addr.is_multicast):
+        raise WebError("SSRF 防护：拒绝内网、回环、链路本地地址")
     return url
 
 

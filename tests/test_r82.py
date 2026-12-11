@@ -21,3 +21,16 @@ def test_auth_rejects_bad_origin():
     assert webauth.authorized(h, (127, 8787), token, True) is False
     h["Origin"] = "http://127.0.0.1:8787"
     assert webauth.authorized(h, (127, 8787), token, True) is True
+
+    # FH-01：跨站请求可以不带 Origin；有 Sec-Fetch-Site 时必须拒绝。
+    h.pop("Origin", None)
+    h["Sec-Fetch-Site"] = "cross-site"
+    assert webauth.authorized(h, (127, 8787), token, True, "POST") is False
+
+    # 写操作没有 Origin/Referer/Sec-Fetch-Site 时也必须拒绝。
+    h.pop("Sec-Fetch-Site", None)
+    assert webauth.authorized(h, (127, 8787), token, True, "POST") is False
+
+    # 浏览器同源 POST 会带 Origin；这里单独覆盖 Sec-Fetch-Site 分支。
+    h["Sec-Fetch-Site"] = "same-origin"
+    assert webauth.authorized(h, (127, 8787), token, True, "POST") is True
