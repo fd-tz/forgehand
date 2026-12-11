@@ -138,7 +138,14 @@ def fetch(root: Path, config: dict, plugin_id: str) -> dict[str, Any]:
     if not item:
         raise ValueError("市场里没有这个插件")
     url = str(item["download"])
-    raw = _get(url, MAX_ZIP)
+    # 离线/随包安装：优先用本地 plugins_market/packages/<id>.zip，避免市场源不可用时无法安装。
+    local = Path(root) / "plugins_market" / "packages" / (str(plugin_id) + ".zip")
+    if not local.is_file():
+        try:
+            local = runtime.resource_path("plugins_market", "packages", str(plugin_id) + ".zip")
+        except Exception:
+            local = Path(root) / "plugins_market" / "packages" / (str(plugin_id) + ".zip")
+    raw = local.read_bytes() if local.is_file() else _get(url, MAX_ZIP)
     if hashlib.sha256(raw).hexdigest().lower() != str(item["sha256"]).lower():
         raise ValueError("插件 ZIP SHA256 不匹配")
     temp = Path(root) / ".harness" / "plugin_download"

@@ -36,7 +36,7 @@ KEYRING_USER = "official"
 def package_digest(folder: Path) -> bytes:
     h = hashlib.sha256()
     for item in sorted(Path(folder).rglob("*")):
-        if not item.is_file() or item.name == "signature.sig":
+        if not item.is_file() or item.name in ("signature.sig", ".installed.json"):
             continue
         h.update(item.relative_to(folder).as_posix().encode("utf-8"))
         h.update(b"\0")
