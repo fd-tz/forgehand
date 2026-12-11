@@ -207,10 +207,10 @@ Forgehand（锻匠）由 fd-tz 独立设计、开发与发布。
 
 ### 插件离线验签（无需联网、无需作者配合）
 
-仓库里带了 `packaging/plugin_digest.py`，按上面的规则算出摘要：
+先用一段 Python 按上面的规则算出摘要（不依赖仓库其它文件）：
 
 ```bash
-python packaging/plugin_digest.py <插件目录> package.sha256
+python -c "import hashlib,pathlib,sys;f=pathlib.Path(sys.argv[1]);h=hashlib.sha256();[(h.update(p.relative_to(f).as_posix().encode()),h.update(b'\\0'),h.update(p.read_bytes()),h.update(b'\\0')) for p in sorted(f.rglob('*')) if p.is_file() and p.name!='signature.sig'];open('package.sha256','wb').write(h.digest())" <插件目录>
 
 # Windows 下 openssl 通常在 Git for Windows 里：
 # "C:\Program Files\Git\usr\bin\openssl.exe"
@@ -249,7 +249,6 @@ Set-Content c.txt -Value 'forgehand-auth/2026-12-11T19:27:34+08:00/48e8d34331950
 
 ### 官方公钥
 
-公钥文件：[official_public.pem](official_public.pem)  
 指纹：`SHA256:xzPYgkBYRUInVihrG/BxhqeKpZM6LKWPOX8Om0yUbvM=`
 
 ```pem
