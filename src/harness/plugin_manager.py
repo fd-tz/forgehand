@@ -27,8 +27,8 @@ def _plugins(root: Path) -> Path:
 def _safe_target(root: Path, plugin_id: str) -> Path:
     """把插件 id 解析到 plugins/ 内；拒绝绝对路径、..、分隔符和空 id。"""
     raw = str(plugin_id or "").strip()
-    if not raw or raw in (".", "..") or "/" in raw or "\\" in raw:
-        raise ValueError("插件 ID 非法")
+    if not raw or raw.startswith(".") or ".." in raw or "/" in raw or "\\" in raw:
+        raise ValueError("插件 ID 非法（不允许 .. 或隐藏目录）")
     base = _plugins(root).resolve()
     target = (base / raw).resolve()
     if target == base or not target.is_relative_to(base):

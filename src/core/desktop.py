@@ -45,7 +45,7 @@ def webview_available() -> bool:
 def edge_app_candidates() -> list[str]:
     """Edge / Chrome 可执行文件的候选路径（`--app` 兜底用）。"""
     candidates: list[str] = []
-    for name in ("msedge", "chrome", "google-chrome"):
+    for name in ("msedge", "chrome", "google-chrome", "chromium", "chromium-browser", "microsoft-edge"):
         located = shutil.which(name)
         if located:
             candidates.append(located)

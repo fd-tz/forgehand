@@ -57,18 +57,15 @@ def authorized(headers, server_address, token: str, required: bool,
     if method.upper() in SAFE_METHODS:
         return True
 
-    # 浏览器不能跨站伪造自定义头；要求它比只靠 Referer 更硬。
+    # 浏览器不能跨站伪造自定义头；只接受 Origin 或 Sec-Fetch-Site，
+    # 不再参考可被伪造的 Referer。
     if str(headers.get("X-Forgehand-CSRF", "")) != "1":
         return False
     if fetch_site in ("same-origin", "none"):
         return True
-    referer = str(headers.get("Referer", "") or "")
-    if referer:
-        base = referer.split("?", 1)[0].split("#", 1)[0]
-        for prefix in (f"http://127.0.0.1:{port}/",
-                       f"http://localhost:{port}/"):
-            if base.startswith(prefix):
-                return True
+    # Origin 已在上方校验过同源；带合法 Origin 的写请求也放行。
+    if origin and _origin_allowed(origin, port):
+        return True
     return False
 
 

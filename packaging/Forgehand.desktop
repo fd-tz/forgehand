@@ -1,0 +1,7 @@
+﻿[Desktop Entry]
+Type=Application
+Name=Forgehand
+Comment=Local-first multi-agent coding workbench
+Exec=Forgehand-Linux
+Terminal=false
+Categories=Development;

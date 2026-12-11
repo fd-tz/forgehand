@@ -36,3 +36,7 @@ def test_auth_rejects_bad_origin():
     assert webauth.authorized(h, (127, 8787), token, True, "POST") is False
     h["X-Forgehand-CSRF"] = "1"
     assert webauth.authorized(h, (127, 8787), token, True, "POST") is True
+    # 伪造 Referer 不能再绕过；只认 Origin / Sec-Fetch-Site。
+    forged = H(Cookie=f"fh_auth={token}", **{"X-Forgehand-CSRF": "1",
+                                            "Referer": "http://127.0.0.1:8787/"})
+    assert webauth.authorized(forged, (127, 8787), token, True, "POST") is False
