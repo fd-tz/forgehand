@@ -15,7 +15,7 @@ dependencies = [
 [project.optional-dependencies]
 # pytest 跑测试；pypdf 仅用于重建/校验 PDF（可选，缺失时页数校验自动跳过）
 # ruff 用于验收时的静态检查 —— 测试只能证明"能跑"，挡不住垃圾代码
-dev = ["pytest>=7.4", "pypdf>=3.0", "ruff>=0.4"]
+dev = ["pytest>=7.4", "pypdf>=3.0", "ruff>=0.4", "cryptography>=42"]
 # 独立窗口：pywebview 在 Windows 上走 WebView2（系统组件），不启动浏览器。
 desktop = ["pywebview>=5.0"]
 # 打 exe：见 packaging/README.md
