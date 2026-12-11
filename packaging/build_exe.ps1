@@ -42,6 +42,9 @@ if (-not $Folder) {
         --add-data "src/ui/plugins;src/ui/plugins" `
         --add-data "config.example.json;." `
         --add-data "packaging\forgehand.ico;packaging" `
+        --add-data "plugins_market.json;." `
+        --add-data "plugins_market.sig;." `
+        --add-data "plugins_market/packages;plugins_market/packages" `
         --splash "packaging\splash.png" `
         @iconArg `
         "packaging/forgehand_entry.py"

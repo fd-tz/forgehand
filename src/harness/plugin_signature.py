@@ -27,12 +27,8 @@ def package_digest(folder: Path) -> bytes:
     return h.digest()
 
 
-def verify(folder: Path) -> bool:
-    """无签名返回 False；有签名但无效抛 ValueError。"""
-    sig_path = Path(folder) / "signature.sig"
-    if not sig_path.is_file():
-        return False
-    raw = sig_path.read_bytes()
+def verify_digest(digest: bytes, raw: bytes) -> bool:
+    """验证 RSA PKCS#1 v1.5/SHA-256 签名（输入为 32 字节摘要）。"""
     if len(raw) != KEY_BYTES:
         raise ValueError("签名长度不正确")
     if KEY_BYTES < 256 or PUBLIC_E < 3 or PUBLIC_E % 2 == 0:
@@ -41,7 +37,7 @@ def verify(folder: Path) -> bool:
     if signature <= 1 or signature >= PUBLIC_N:
         raise ValueError("签名数值越界")
     em = pow(signature, PUBLIC_E, PUBLIC_N).to_bytes(KEY_BYTES, "big")
-    t = SHA256_DIGEST_INFO + package_digest(folder)
+    t = SHA256_DIGEST_INFO + digest
     ps_len = KEY_BYTES - len(t) - 3
     if ps_len < 8:
         raise ValueError("签名填充长度不足")
@@ -49,3 +45,16 @@ def verify(folder: Path) -> bool:
     if not hmac.compare_digest(em, expected):
         raise ValueError("签名校验失败：官方包被篡改或伪造")
     return True
+
+
+def verify_data(data: bytes, raw: bytes) -> bool:
+    """验证任意字节流的官方签名（市场 JSON/License 复用）。"""
+    return verify_digest(hashlib.sha256(data).digest(), raw)
+
+
+def verify(folder: Path) -> bool:
+    """无签名返回 False；有签名但无效抛 ValueError。"""
+    sig_path = Path(folder) / "signature.sig"
+    if not sig_path.is_file():
+        return False
+    return verify_digest(package_digest(folder), sig_path.read_bytes())

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "forgehand"
-version = "2.4.0"
+version = "2.4.3"
 license = {text = "MIT"}
 description = "Forgehand（锻匠）· 本地优先的多智能体编程工坊 · 用户自带 Key"
 requires-python = ">=3.10"

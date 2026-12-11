@@ -9,10 +9,8 @@
 """
 from __future__ import annotations
 import json
-import os
 import shutil
 import sys
-import string
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -22,12 +20,12 @@ from urllib.parse import parse_qs, urlparse
 from ..core import config as cfgmod
 from ..core import shellmenu
 from ..core.control import ControlChannel
-from ..core import desktop
+from ..core import desktop, power
 from . import (balance, capabilities, chat_api, desktop_notify, editor_api, events_api, largefile, limits_api, log_export, media, project_map, quick_api, recheck, review_log, trace, diff_api, chat_store, plugin_api, dsh_skills, webauth,
                 workspace,
                 dsh_compat,
                 preflight,
-                artifacts, picker, plugins_api, pycompletion, replay, resources,
+                artifacts, picker, plugins_api, pycompletion, replay, resources, autopilot,
                 runner, samples, ui_settings, versions)
 from .diagnose import diagnose
 from .loop import RalphLoop
@@ -61,6 +59,7 @@ class UIServer:
         self.running = False
         self.current_task_id = ""
         self.last_result = ""
+        self.autopilot_report: dict[str, Any] = {}
         self.server: ThreadingHTTPServer | None = None
         self.url = ""
         self.desktop_notify = bool(config.get("ui", {}).get("desktop_notifications", True))
@@ -424,7 +423,7 @@ class UIServer:
                 # UI 的“运行”默认先拆分根任务；子任务不再重复进入 Planner。
                 task = self.store.get(task_id)
                 mode = "pipeline" if task.parent is None else "run"
-            if mode == "all":
+            if mode in ("all", "autopilot"):
                 self.store.recover_in_progress("UI 连续跑前恢复中断任务")
             if mode == "run" and task_id:
                 task = self.store.get(task_id)
@@ -439,7 +438,7 @@ class UIServer:
             conf["workspace_direct"] = True
             loop = RalphLoop(conf, self.root, key)
             self.running = True
-            self.current_task_id = ("*" if mode in ("all", "pipeline", "split")
+            self.current_task_id = ("*" if mode in ("all", "pipeline", "split", "autopilot")
                                     else (task_id or ""))
         def work() -> None:
             try:
@@ -448,6 +447,10 @@ class UIServer:
                 elif mode == "pipeline":
                     loop.run_pipeline(task_id)
                     result = None
+                elif mode == "autopilot":
+                    cfg = self.config.get("autopilot") or {}
+                    with power.keep_awake(): self.autopilot_report = autopilot.run(self, loop, float(cfg.get("hours", 8)), int(cfg.get("max_tasks", 20)))
+                    result = None; self.last_result = "挂机结束：" + str(self.autopilot_report.get("reason", ""))
                 elif mode == "all":
                     results = []
                     for _ in range(20):

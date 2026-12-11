@@ -31,7 +31,7 @@ from tkinter import filedialog, messagebox, ttk
 
 APP_NAME = "锻匠"
 APP_ID = "Forgehand"
-VERSION = "2.4.0"
+VERSION = "2.4.3"
 PUBLISHER = "Forgehand"
 CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 LOG_PATH = Path(os.environ.get("TEMP", ".")) / "forgehand-install.log"

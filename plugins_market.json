@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-12T00:00:00+08:00",
+  "plugins": [
+    {
+      "id": "html-starter",
+      "name": "HTML Starter",
+      "version": "1.0.0",
+      "author": "fd-tz",
+      "description": "官方签名示例插件，只读展示/片段。",
+      "download": "https://raw.githubusercontent.com/fd-tz/forgehand/main/plugins_market/packages/html-starter.zip",
+      "sha256": "cf0d68c64f78531f2f46ccbc4839a79916e4fd62019ff22075327cbfdfeadac6",
+      "official": true,
+      "min_app": "2.4.3"
+    },
+    {
+      "id": "locale-it",
+      "name": "Italiano Locale",
+      "version": "1.0.0",
+      "author": "fd-tz",
+      "description": "官方签名示例插件，只读展示/片段。",
+      "download": "https://raw.githubusercontent.com/fd-tz/forgehand/main/plugins_market/packages/locale-it.zip",
+      "sha256": "c53185bd9c88042c6fc22a3203a107b6c3412f48ff1bdbcf93327d7a5deb6ce8",
+      "official": true,
+      "min_app": "2.4.3"
+    },
+    {
+      "id": "python-snippets",
+      "name": "Python Snippets",
+      "version": "1.0.0",
+      "author": "fd-tz",
+      "description": "官方签名示例插件，只读展示/片段。",
+      "download": "https://raw.githubusercontent.com/fd-tz/forgehand/main/plugins_market/packages/python-snippets.zip",
+      "sha256": "b6ccaea4cc3522fee548d8cf6e95d3075ec9d482be6e423eeb8ae225f198b99f",
+      "official": true,
+      "min_app": "2.4.3"
+    }
+  ]
+}

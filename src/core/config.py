@@ -111,6 +111,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     # 打包成 exe 后默认走 WebView2，不再依赖浏览器。
     "ui": {"desktop_notifications": True, "window": "auto",
            "width": 1440, "height": 900, "welcome_seen": False},
+    "autopilot": {"hours": 8, "max_tasks": 20},
     # runtime.python：打包版跑验收命令要用的解释器绝对路径。
     # 留空时自动找：项目 .venv → PATH → py 启动器。
     "runtime": {"python": ""},

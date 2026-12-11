@@ -94,7 +94,8 @@
     "visualize": true,
     "max_days": 14
   },
-  "ui": {
+  "autopilot": {"hours": 8, "max_tasks": 20},
+    "ui": {
     "desktop_notifications": true,
     "window": "auto",
     "width": 1440,

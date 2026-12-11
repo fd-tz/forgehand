@@ -38,7 +38,7 @@ def build(root: Path, config: dict) -> dict:
     compat = dsh_compat.scan(root)
     payload = {
         "product": "forgehand",
-        "version": "2.4.0",
+        "version": "2.4.3",
         "model": {"provider": model.get("provider", ""),
                   "base_url": model.get("base_url", ""),
                   "model": model.get("model", "")},

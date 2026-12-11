@@ -538,8 +538,9 @@ body[data-theme="light"] .fh-hero__title,
 body[data-theme="paper"] .fh-hero__title{color:var(--fh-text);text-shadow:0 1px 0 #ffffffaa}
 body[data-theme="light"] .fh-hero__subtitle,
 body[data-theme="paper"] .fh-hero__subtitle{color:var(--fh-muted)}
+.sleepVeil{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:none;align-items:center;justify-content:center;color:#8fe3c8;flex-direction:column;gap:18px}.sleepVeil.on{display:flex}.sleepDot{width:18px;height:18px;border-radius:50%;background:#54d6a4;box-shadow:0 0 18px #54d6a4;animation:breathe 2s ease-in-out infinite}@keyframes breathe{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}.sleepVeil .box{text-align:center;font-size:13px;line-height:1.8}
 </style>
-<header><img src="/api/icon" alt="" width="26" height="26" style="border-radius:6px"><b>锻匠</b><span class="mut" style="font-size:12px">Forgehand</span><span id="projChip" class="chip">未打开项目</span>
+<header><img src="/api/icon" alt="" width="26" height="26" style="border-radius:6px"><b>锻匠</b><span class="mut" style="font-size:12px">Forgehand</span><span id="projChip" class="chip">未打开项目</span><button id="updateDot" class="chip" style="display:none" onclick="openUpdate()">有新版本</button><button class="chip" onclick="startAuto()">挂机</button>
  <input id="project" style="flex:1;min-width:150px" placeholder="项目路径">
  <button onclick="pickProject()">选目录</button><button class="primary" onclick="setProject()">打开</button>
  <span class="sp"></span>
@@ -847,8 +848,10 @@ body[data-theme="paper"] .fh-hero__subtitle{color:var(--fh-muted)}
  <p class="mut" style="font-size:12px">导入 ZIP 后先解压到临时目录校验；确认权限后才安装。第一版不执行插件代码。</p>
  <div id="pluginPending" class="pluginPending"></div>
  <div id="pluginList" class="pluginGrid">加载中…</div>
+<div class="row"><span class="mut">在线市场（签名索引，多源 fallback）</span><span class="sp"></span><button onclick="loadMarket(true)">刷新市场</button></div>
+<div id="marketList" class="pluginGrid"></div>
  <div class="dshBox"><b>DSH 兼容（只读）</b><div id="dshList" class="mut">读取中…</div></div>
- <div class="row"><span class="sp"></span><button onclick="importPluginZip()">导入 ZIP 插件</button></div>
+ <div class="row"><span class="sp"></span><button onclick="verifyLicense()">验证 License</button><button onclick="importPluginZip()">导入 ZIP 插件</button></div>
 </div></div>
 <div id="diffModal" class="modal"><div class="modalBox mapBox">
  <div class="row"><div><div class="welcomeKicker">DIFF · 改动审阅</div><b style="font-size:18px">红绿对比</b></div><span class="sp"></span><button onclick="closeDiff()">关闭</button></div>
@@ -912,6 +915,7 @@ body[data-theme="paper"] .fh-hero__subtitle{color:var(--fh-muted)}
 <script src="/static/codemirror/addon/fold/foldcode.min.js"></script>
 <script src="/static/codemirror/addon/fold/brace-fold.min.js"></script>
 <script src="/static/codemirror/addon/fold/foldgutter.min.js"></script>
+<div id="sleepVeil" class="sleepVeil"><div class="sleepDot"></div><div class="box">挂机运行中<br><span class="mut">屏幕已调暗；到点或预算耗尽会自动停止</span></div><button onclick="stopAuto()">停止挂机</button></div>
 <script>
 let state={},currentFile="",currentDir="",pickDir="",lastTs=0,largeDoc=false;
 let groupOpen={},lastTasksSig="",logLines=[],logFilter="all",lastTaskStatus={},lastDetailStatus="";
@@ -2101,8 +2105,32 @@ async function loadPlugins(){
   box.innerHTML=rows.length?rows.map(p=>{const m=p.manifest||{};return `<div class="pluginCard"><b>${esc(m.name||m.id)}</b>${p.official?' <span class="officialBadge">✔ 官方</span>':''}<div class="mut">${esc(m.id)} · v${esc(m.version||'')} · ${esc(m.author||'未知作者')}</div><div class="mut">${esc(m.description||'')}</div><div class="row"><span class="sp"></span><button onclick="removePlugin('${esc(m.id)}')">卸载</button></div></div>`}).join(''):'<p class="mut">还没有安装插件。导入一个 ZIP 试试。</p>';
  }catch(e){$('pluginList').textContent='读取插件失败：'+e.message}
 }
+let updateUrl="";
+function showSleep(on){$('sleepVeil').classList.toggle('on',!!on)}
+async function startAuto(){if(!confirm('挂机模式会自动推进 pending 队列；不会绕过命令确认。继续？'))return;try{await post('/api/plugin-autopilot',{action:'start'});showSleep(true);notify('已进入挂机模式')}catch(e){alert('启动挂机失败：'+e.message)}}
+async function stopAuto(){try{await post('/api/plugin-autopilot',{action:'stop'});notify('已请求停止挂机')}catch(e){alert(e.message)}}
+async function pollAuto(){try{const d=await api('/api/plugin-autopilot');if(d.running)showSleep(true);else if($('sleepVeil').classList.contains('on')){showSleep(false);notify('挂机已结束')}}catch(e){}}
+async function checkUpdate(){try{const d=await api('/api/plugin-update-check');if(d.has_update){updateUrl=d.url||'';const b=$('updateDot');b.style.display='';b.textContent='有新版本 '+esc(d.latest||'')}}catch(e){}}
+function openUpdate(){if(updateUrl)window.open(updateUrl,'_blank')}
+async function loadMarket(force){
+ const box=$('marketList');box.textContent='加载中…';
+ try{const d=await api('/api/plugin-market-remote'+(force?'?refresh=1':''));const rows=d.plugins||[];
+  box.innerHTML=rows.length?rows.map(p=>`<div class="pluginCard"><b>${esc(p.name||p.id)}</b>${p.official?' <span class="officialBadge">✔ 官方</span>':''}<div class="mut">${esc(p.id)} · v${esc(p.version||'')} · ${esc(p.author||'未知作者')}</div><div class="mut">${esc(p.description||'')}</div><div class="row"><span class="sp"></span><button onclick="installMarket('${esc(p.id)}')">安装</button></div></div>`).join(''):'<p class="mut">市场暂无插件，或网络不可用。</p>';
+  if(d.error)box.innerHTML+=`<p class="mut">${esc(d.error)}</p>`;
+ }catch(e){box.textContent='读取市场失败：'+e.message}
+}
+async function installMarket(id){
+ try{const d=await post('/api/plugin-market-fetch',{id});pluginToken=d.token;const m=d.manifest||{};
+  const official=!!d.official;const warns=(d.warnings||[]).map(x=>`<div class="mut">⚠ ${esc(x)}</div>`).join('');
+  $('pluginPending').className='pluginPending on '+(official?'official':'unsafe');
+  const badge=official?'<div class="officialBadge">✔ 官方验证通过</div>':'<div class="thirdPartyBadge">⚠ 第三方未认证插件，请确认来源可靠</div>';
+  const buttons=official?'<button class="primary" onclick="confirmPlugin()">安装官方插件</button>':'<button class="primary" onclick="discardPlugin()">取消导入</button><button class="danger" onclick="confirmPlugin()">我已了解风险，继续</button>';
+  $('pluginPending').innerHTML=`${badge}<b>${esc(m.name||m.id)}</b> · v${esc(m.version||'')}<div class="mut">${esc(m.id)} · ${d.files} 个文件 · SHA256 ${esc((d.sha256||'').slice(0,16))}…</div>${warns||'<div class="mut">未声明高危权限。</div>'}<div class="row"><span class="sp"></span>${buttons}</div>`;
+ }catch(e){alert('下载插件失败：'+e.message)}
+}
 async function loadDsh(){try{const d=await api('/api/dsh');const s=d.skills||[],p=d.plugins||[];const rows=[...s.map(x=>`<div class="dshRow">🧩 ${esc(x.name)} · skill<button style="margin-left:8px;padding:1px 7px;font-size:10px" onclick='useDshSkill(${JSON.stringify(x.path)})'>启用</button></div>`),...p.map(x=>`<div>🔌 ${esc(x.name)} · ${esc(x.version||'')} · ${esc(x.runtime||'cordis-not-executed')}</div>`)];$('dshList').innerHTML=rows.length?rows.join(''):'未发现 DSH skills/plugins（只读扫描，不执行）。'}catch(e){$('dshList').textContent='DSH 读取失败：'+e.message}}
 async function useDshSkill(path){try{const d=await post('/api/dsh-skill-install',{path});if(!chatSkills.includes(d.id))chatSkills.push(d.id);notify('已启用 DSH 技能：'+d.name);await loadDsh()}catch(e){alert('启用失败：'+e.message)}}
+async function verifyLicense(){const token=prompt('粘贴付费插件 License（payload.signature）：','');if(!token)return;const plugin=prompt('插件 ID（可留空）：','')||'';try{const d=await post('/api/plugin-license-verify',{token,plugin});alert('License 有效：'+JSON.stringify(d.payload))}catch(e){alert('License 无效：'+e.message)}}
 async function importPluginZip(){
  try{const pick=await post('/api/pick-file',{});if(!pick.path)return;
   const d=await post('/api/plugin-inspect',{path:pick.path});pluginToken=d.token;const m=d.manifest||{};
@@ -2186,6 +2214,8 @@ window.addEventListener('pagehide',welcomeOnLeave);
 window.addEventListener('beforeunload',welcomeOnLeave);
 
 let diagTimer=null;
+setTimeout(checkUpdate,5000);
+setInterval(pollAuto,5000);
 initEditor();
 document.addEventListener('click',e=>{
  const m=document.querySelector('details.more[open]');

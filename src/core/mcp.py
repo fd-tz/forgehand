@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import atexit
 import json
-import os
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -52,7 +51,7 @@ class _Server:
         self.request("initialize", {
             "protocolVersion": "2024-11-05",
             "capabilities": {},
-            "clientInfo": {"name": "forgehand", "version": "2.4.0"},
+            "clientInfo": {"name": "forgehand", "version": "2.4.3"},
         })
 
     def request(self, method: str, params: dict | None = None) -> Any:
