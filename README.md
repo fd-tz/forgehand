@@ -9,6 +9,27 @@
 - 代码、任务、日志保存在本机；
 - 项目核心源码可见，当前使用 **MIT License**（可商用，保留版权与许可声明即可）。
 
+
+## 版本选择
+
+**当前仓库是稳定版。** 想尝鲜新架构（C# + C++ + Python、LSP、语言补全插件），请去测试仓库；测试版稳定性较差，不建议生产使用。
+
+| | 稳定版（当前仓库） | 测试版（新仓库） |
+|---|---|---|
+| 仓库 | **fd-tz/forgehand** | [fd-tz/forgehand-v3](https://github.com/fd-tz/forgehand-v3) |
+| 最新版本 | `v2.4.3` | `v3.0.0-dev.4` |
+| 稳定性 | 稳定 | **较差** |
+| 适合 | 日常使用、正式项目 | 尝鲜、测试、反馈问题 |
+| LSP / 语言补全 | 无 | 有 |
+
+**稳定版下载：** [v2.4.3](https://github.com/fd-tz/forgehand/releases/tag/v2.4.3)
+
+**测试版直达：** [v3.0.0-dev.4](https://github.com/fd-tz/forgehand-v3/releases/tag/v3.0.0-dev.4)
+
+> 测试版不会顶掉本仓库的稳定版；两个版本分仓库发布。
+
+---
+
 ![工作台](docs/workbench-forge.png)
 
 ## 它是什么
@@ -194,3 +215,10 @@ plugins_samples/  三个已签名示例插件
 GitHub Issues 只作归档，不保证查看。请不要发 API Key、账号密码或完整私钥。
 
 项目仍在早期，1.0 之前接口和行为可能变化；以仓库代码和实测结果为准。
+
+---
+
+## 相关仓库
+
+- 稳定版（本仓库）：[fd-tz/forgehand](https://github.com/fd-tz/forgehand)
+- v3 测试版（新架构）：[fd-tz/forgehand-v3](https://github.com/fd-tz/forgehand-v3) · **稳定性较差，仅测试**
