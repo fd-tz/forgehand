@@ -17,14 +17,14 @@
 | | 稳定版（当前仓库） | 测试版（新仓库） |
 |---|---|---|
 | 仓库 | **fd-tz/forgehand** | [fd-tz/forgehand-v3](https://github.com/fd-tz/forgehand-v3) |
-| 最新版本 | `v2.4.3` | `v3.0.0-dev.4` |
+| 最新版本 | `v2.4.3` | `v3.0.0-dev.5` |
 | 稳定性 | 稳定 | **较差** |
 | 适合 | 日常使用、正式项目 | 尝鲜、测试、反馈问题 |
 | LSP / 语言补全 | 无 | 有 |
 
 **稳定版下载：** [v2.4.3](https://github.com/fd-tz/forgehand/releases/tag/v2.4.3)
 
-**测试版直达：** [v3.0.0-dev.4](https://github.com/fd-tz/forgehand-v3/releases/tag/v3.0.0-dev.4)
+**测试版直达：** [v3.0.0-dev.5](https://github.com/fd-tz/forgehand-v3/releases/tag/v3.0.0-dev.5)
 
 > 测试版不会顶掉本仓库的稳定版；两个版本分仓库发布。
 
